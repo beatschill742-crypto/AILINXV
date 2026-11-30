@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Ailin | Noche de Ensueño</title>
+
+    <!-- Etiquetas Open Graph para miniatura en WhatsApp y Redes Sociales -->
+    <meta property="og:title" content="🌙 Mis XV Años - Ailin ✨">
+    <meta property="og:description" content="Entre nubes rosadas y estrellas de plata, acompáñame a vivir una noche de ensueño este 19 de diciembre de 2026.">
+    <meta property="og:image" content="https://placehold.co/1200x630/4a1535/fce7f3.png?text=%E2%9C%A6+Ailin+XV+%E2%80%A2+Noche+de+Ensue%C3%B1o+%E2%9C%A6">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fuentes: Inter (lectura nítida), Cormorant Garamond (editorial alta costura), Alex Brush (caligrafía romántica) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Paleta Rosa Cuarzo, Perla y Plata Lunar (GPU Accelerated) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        script: ['Alex Brush', 'cursive'],
+                    },
+                    colors: {
+                        velvet: {
+                            950: '#240919',
+                            900: '#3b1029',
+                            800: '#591a3f',
+                            700: '#7a2658',
+                        },
+                        rosecloud: {
+                            50: '#fff8fb',
+                            100: '#fff0f7',
+                            200: '#fce2ef',
+                            300: '#f9c6df',
+                            400: '#f49ac6',
+                            500: '#e86aa7',
+                            600: '#cf4286',
+                        },
+                        moon: {
+                            100: '#ffffff',
+                            200: '#f8fafc',
+                            300: '#e2e8f0',
+                            400: '#cbd5e1',
+                        }
+                    },
+                    keyframes: {
+                        swayStar: {
+                            '0%, 100%': { transform: 'rotate(-5deg)' },
+                            '50%': { transform: 'rotate(5deg)' },
+                        },
+                        floatMoon: {
+                            '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+                            '50%': { transform: 'translate3d(0, -10px, 0)' },
+                        },
+                        spinSlow: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        spinReverse: {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        riseDreamBalloon: {
+                            '0%': { transform: 'translate3d(0, 0, 0) rotate(-3deg)', opacity: '0' },
+                            '10%': { opacity: '0.88' },
+                            '50%': { transform: 'translate3d(14px, -60vh, 0) rotate(4deg)' },
+                            '90%': { opacity: '0.88' },
+                            '100%': { transform: 'translate3d(-10px, -125vh, 0) rotate(-3deg)', opacity: '0' },
+                        },
+                        eqBar: {
+                            '0%': { height: '5px' },
+                            '100%': { height: '18px' },
+                        },
+                        haloRipple: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0.75' },
+                            '100%': { transform: 'scale(1.38)', opacity: '0' },
+                        }
+                    },
+                    animation: {
+                        'sway-slow': 'swayStar 4.2s ease-in-out infinite',
+                        'sway-alt': 'swayStar 5.1s ease-in-out infinite 0.8s',
+                        'float-moon': 'floatMoon 4.8s ease-in-out infinite',
+                        'spin-slow': 'spinSlow 18s linear infinite',
+                        'spin-rev': 'spinReverse 14s linear infinite',
+                        'rise-dream': 'riseDreamBalloon 17s linear forwards',
+                        'eq-1': 'eqBar 0.55s ease-in-out infinite alternate',
+                        'eq-2': 'eqBar 0.42s ease-in-out infinite alternate 0.15s',
+                        'eq-3': 'eqBar 0.65s ease-in-out infinite alternate 0.25s',
+                        'eq-4': 'eqBar 0.48s ease-in-out infinite alternate 0.1s',
+                        'halo-ripple': 'haloRipple 2.4s ease-out infinite',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Nubes algodón de azúcar moviéndose continuamente con aceleración GPU */
+        @keyframes driftCloudsLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes driftCloudsRight {
+            0% { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        .cloud-ribbon-right {
+            display: flex;
+            width: 200vw;
+            will-change: transform;
+            animation: driftCloudsRight 64s linear infinite;
+        }
+        .cloud-ribbon-left {
+            display: flex;
+            width: 200vw;
+            will-change: transform;
+            animation: driftCloudsLeft 48s linear infinite;
+        }
+        .cloud-ribbon-horizon {
+            display: flex;
+            width: 200vw;
+            will-change: transform;
+            animation: driftCloudsRight 40s linear infinite;
+        }
+
+        /* Tarjetas perladas de alta costura con borde doble plata y rosa */
+        .pearl-couture-card {
+            background: linear-gradient(180deg, rgba(255, 250, 253, 0.96) 0%, rgba(253, 236, 245, 0.94) 100%);
+            box-shadow: 0 22px 50px rgba(36, 9, 25, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Barrido nacarado sutil en botones */
+        .pearl-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .pearl-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: translateX(-160%) skewX(-20deg);
+            animation: sweepLight 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes sweepLight {
+            0% { transform: translateX(-160%) skewX(-20deg); }
+            40%, 100% { transform: translateX(350%) skewX(-20deg); }
+        }
+    </style>
+</head>
+<body class="bg-velvet-950 text-velvet-900 font-sans antialiased overflow-x-hidden selection:bg-rosecloud-400 selection:text-velvet-950">
+
+    <!-- ==========================================
+         CIELO CREPUSCULAR ROSA DE ENSUEÑO + NUBES ALGODÓN DE AZÚCAR
+         ========================================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(180deg,_#2d0b20_0%,_#591a3f_38%,_#96386e_74%,_#d978ae_100%)]"></div>
+
+    <!-- Resplandor Lunar Superior -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_50%_18%,_rgba(255,240,248,0.28)_0%,_rgba(244,154,198,0.16)_35%,_transparent_70%)]"></div>
+
+    <!-- CAPA DE NUBES ROSADAS Y PLATEADAS EN MOVIMIENTO -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none z-[1] overflow-hidden">
+        <svg width="0" height="0" class="absolute">
+            <defs>
+                <radialGradient id="cottonPink" cx="50%" cy="40%" r="55%">
+                    <stop offset="0%" stop-color="#fff0f7" stop-opacity="0.55"/>
+                    <stop offset="50%" stop-color="#f9c6df" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#591a3f" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="silverCloud" cx="50%" cy="38%" r="52%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+                    <stop offset="55%" stop-color="#fce2ef" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#591a3f" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="fluffyCloudBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+                    <stop offset="45%" stop-color="#f9c6df" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#7a2658" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <!-- Franja Superior de Nubes Suaves -->
+        <div class="absolute top-4 left-0 opacity-90 cloud-ribbon-right">
+            <svg class="w-screen h-56 sm:h-72 shrink-0" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <ellipse cx="210" cy="115" rx="250" ry="90" fill="url(#cottonPink)"/>
+                <ellipse cx="350" cy="130" rx="210" ry="75" fill="url(#silverCloud)"/>
+                <path d="M30 195 Q105 115 210 145 Q290 75 400 130 Q485 100 560 190 Z" fill="url(#fluffyCloudBody)"/>
+                <ellipse cx="870" cy="110" rx="280" ry="95" fill="url(#cottonPink)"/>
+                <path d="M640 190 Q730 105 840 135 Q935 70 1045 125 Q1130 105 1190 190 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+            <svg class="w-screen h-56 sm:h-72 shrink-0" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <ellipse cx="210" cy="115" rx="250" ry="90" fill="url(#cottonPink)"/>
+                <ellipse cx="350" cy="130" rx="210" ry="75" fill="url(#silverCloud)"/>
+                <path d="M30 195 Q105 115 210 145 Q290 75 400 130 Q485 100 560 190 Z" fill="url(#fluffyCloudBody)"/>
+                <ellipse cx="870" cy="110" rx="280" ry="95" fill="url(#cottonPink)"/>
+                <path d="M640 190 Q730 105 840 135 Q935 70 1045 125 Q1130 105 1190 190 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+        </div>
+
+        <!-- Franja Media Etérea -->
+        <div class="absolute top-[38%] left-0 opacity-80 cloud-ribbon-left">
+            <svg class="w-screen h-60 sm:h-72 shrink-0" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <ellipse cx="390" cy="150" rx="310" ry="105" fill="url(#silverCloud)"/>
+                <ellipse cx="560" cy="165" rx="260" ry="88" fill="url(#cottonPink)"/>
+                <path d="M150 225 Q255 145 365 170 Q465 100 590 155 Q690 130 780 225 Z" fill="url(#fluffyCloudBody)"/>
+                <ellipse cx="1010" cy="145" rx="230" ry="85" fill="url(#cottonPink)"/>
+            </svg>
+            <svg class="w-screen h-60 sm:h-72 shrink-0" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <ellipse cx="390" cy="150" rx="310" ry="105" fill="url(#silverCloud)"/>
+                <ellipse cx="560" cy="165" rx="260" ry="88" fill="url(#cottonPink)"/>
+                <path d="M150 225 Q255 145 365 170 Q465 100 590 155 Q690 130 780 225 Z" fill="url(#fluffyCloudBody)"/>
+                <ellipse cx="1010" cy="145" rx="230" ry="85" fill="url(#cottonPink)"/>
+            </svg>
+        </div>
+
+        <!-- Colchón de Nubes Rosas en el Horizonte Inferior -->
+        <div class="absolute -bottom-6 left-0 opacity-95 cloud-ribbon-horizon">
+            <svg class="w-screen h-56 sm:h-64 shrink-0" viewBox="0 0 1200 280" preserveAspectRatio="none">
+                <ellipse cx="210" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <ellipse cx="620" cy="160" rx="350" ry="110" fill="url(#silverCloud)"/>
+                <ellipse cx="1010" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <path d="M0 265 Q110 165 230 190 Q350 115 485 180 Q610 105 745 175 Q880 120 1005 185 Q1115 145 1200 245 L1200 280 L0 280 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+            <svg class="w-screen h-56 sm:h-64 shrink-0" viewBox="0 0 1200 280" preserveAspectRatio="none">
+                <ellipse cx="210" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <ellipse cx="620" cy="160" rx="350" ry="110" fill="url(#silverCloud)"/>
+                <ellipse cx="1010" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <path d="M0 265 Q110 165 230 190 Q350 115 485 180 Q610 105 745 175 Q880 120 1005 185 Q1115 145 1200 245 L1200 280 L0 280 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Lienzo Canvas GPU: Bokeh Romántico, Constelaciones, Estrellas de Plata y Estrellas Fugaces -->
+    <canvas id="dream-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[3]"></canvas>
+
+    <!-- Globos Flotantes Laterales (Lunas de Plata, Estrellas Rosa Pastel y Globos Perla XV) -->
+    <div id="moon-balloons-layer" class="fixed inset-0 w-full h-full pointer-events-none z-[2] overflow-hidden"></div>
+
+    <!-- ==========================================
+         NOTIFICACIÓN FLOTANTE (SIN USAR ALERT)
+         ========================================== -->
+    <div id="toast-notification" class="fixed top-6 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="bg-white/95 border-2 border-rosecloud-400 text-velvet-900 px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm font-semibold backdrop-blur-md">
+            <span class="text-rosecloud-600">🌙</span>
+            <span id="toast-text">Copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         REPRODUCTOR DE AUDIO (ailin.mp3 desde seg 1) Y CONTROLES FLOTANTES
+         ========================================== -->
+    <audio id="bg-music" preload="auto">
+        <source src="ailin.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón Flotante "Pedir un Deseo" (Lluvia de estrellas fugaces) -->
+    <button type="button" onclick="makeAWishShower()" aria-label="Pedir un deseo"
+        class="fixed bottom-5 left-5 z-50 px-4 h-12 rounded-full bg-white/90 hover:bg-white border-2 border-rosecloud-300 text-velvet-900 shadow-[0_8px_25px_rgba(36,9,25,0.4)] backdrop-blur-md flex items-center gap-2 text-xs font-serif font-bold tracking-widest uppercase transition-transform duration-300 hover:scale-105 active:scale-95 pearl-sheen">
+        <span class="text-base leading-none">🌙</span>
+        <span class="hidden sm:inline">Pedir un Deseo</span>
+    </button>
+
+    <!-- Botón Flotante de Música -->
+    <button id="music-btn" type="button" onclick="toggleMusic()" aria-label="Controlar música"
+        class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-white via-rosecloud-200 to-rosecloud-400 text-velvet-950 border-2 border-white shadow-[0_8px_28px_rgba(244,154,198,0.65)] flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95">
+        <svg id="music-icon-paused" class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <div id="music-bars" class="hidden items-end gap-[3px] h-5">
+            <span class="w-[3px] bg-velvet-900 rounded-full animate-eq-1"></span>
+            <span class="w-[3px] bg-velvet-900 rounded-full animate-eq-2"></span>
+            <span class="w-[3px] bg-velvet-900 rounded-full animate-eq-3"></span>
+            <span class="w-[3px] bg-velvet-900 rounded-full animate-eq-4"></span>
+        </div>
+    </button>
+
+    <!-- ==========================================
+         PANTALLA DE APERTURA: ESFERA DE SUEÑOS Y TELÓN DE NUBES
+         (Totalmente distinta a los sobres y a las puertas)
+         ========================================== -->
+    <div id="dream-intro" class="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden">
+        
+        <!-- Manto Superior de Nubes que se eleva al abrir -->
+        <div id="cloud-curtain-top" class="absolute inset-x-0 top-0 h-[55%] bg-[linear-gradient(180deg,_#2d0b20_0%,_#5c1c42_72%,_#9e3d74_100%)] transition-transform duration-1000 ease-[cubic-bezier(0.77,0,0.18,1)] will-change-transform">
+            <svg class="absolute -bottom-10 left-0 w-full h-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0 0 L1200 0 L1200 45 Q1080 120 940 55 Q800 125 650 50 Q500 125 350 55 Q190 120 0 45 Z" fill="#9e3d74"/>
+            </svg>
+        </div>
+
+        <!-- Manto Inferior de Nubes que desciende al abrir -->
+        <div id="cloud-curtain-bottom" class="absolute inset-x-0 bottom-0 h-[55%] bg-[linear-gradient(0deg,_#2d0b20_0%,_#5c1c42_72%,_#9e3d74_100%)] transition-transform duration-1000 ease-[cubic-bezier(0.77,0,0.18,1)] will-change-transform">
+            <svg class="absolute -top-10 left-0 w-full h-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0 120 L1200 120 L1200 75 Q1050 0 900 70 Q740 0 590 75 Q430 5 270 70 Q130 10 0 75 Z" fill="#9e3d74"/>
+            </svg>
+        </div>
+
+        <!-- Esfera de Cristal Lunar Interactiva -->
+        <div id="locket-center-ui" class="relative z-10 w-full max-w-md px-6 text-center flex flex-col items-center transition-all duration-700 ease-out will-change-transform">
+            
+            <p class="font-serif italic text-sm sm:text-base tracking-[0.28em] text-rosecloud-200 mb-1">
+                Un sueño escrito en las estrellas
+            </p>
+            <h1 class="font-script text-7xl sm:text-8xl text-white drop-shadow-[0_4px_24px_rgba(255,220,238,0.65)] leading-none py-1">
+                Ailin
+            </h1>
+            <p class="font-serif text-xs tracking-[0.45em] uppercase text-moon-200 font-semibold mb-4">
+                ✦ Mis XV Años ✦
+            </p>
+
+            <!-- Etiqueta Perlada de Invitado y Boletos -->
+            <div class="w-full max-w-xs mb-6 px-5 py-3 rounded-3xl bg-white/92 border border-rosecloud-300 shadow-[0_14px_35px_rgba(25,5,16,0.5)]">
+                <p class="text-[10px] uppercase tracking-[0.26em] text-rosecloud-600 font-semibold">Invitación Especial Para</p>
+                <p id="envelope-guest-name" class="font-serif text-lg sm:text-xl text-velvet-950 font-bold truncate mt-0.5">
+                    Apreciable Invitado
+                </p>
+                <div id="envelope-tickets-pill" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full bg-velvet-800 text-rosecloud-100 text-[11px] font-semibold tracking-wider uppercase">
+                    <span>★</span>
+                    <span id="envelope-tickets-text">2 Boletos Válidos</span>
+                </div>
+            </div>
+
+            <!-- BOTÓN BOLA DE CRISTAL / RELICARIO DE LUNA PLATEADA -->
+            <button type="button" onclick="openDreamInvitation()" class="group relative flex flex-col items-center focus:outline-none cursor-pointer select-none">
+                
+                <div class="relative w-44 h-44 flex items-center justify-center animate-float-moon">
+                    <!-- Ondas de ensueño -->
+                    <span class="absolute inset-3 rounded-full border border-white/60 animate-halo-ripple"></span>
+                    <span class="absolute inset-6 rounded-full border border-rosecloud-200/60 animate-halo-ripple [animation-delay:1.2s]"></span>
+
+                    <!-- Aro de Estrellas Plateadas Exterior -->
+                    <svg class="absolute inset-0 w-full h-full animate-spin-slow" viewBox="0 0 180 180">
+                        <circle cx="90" cy="90" r="83" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 7" opacity="0.8"/>
+                        <path d="M90 2 L92 8 L98 10 L92 12 L90 18 L88 12 L82 10 L88 8 Z" fill="#ffffff"/>
+                        <path d="M90 162 L92 168 L98 170 L92 172 L90 178 L88 172 L82 170 L88 168 Z" fill="#fce2ef"/>
+                    </svg>
+
+                    <!-- Esfera de Cristal Nacarado con Luna Creciente -->
+                    <div class="relative w-32 h-32 rounded-full bg-[radial-gradient(circle_at_30%_25%,_rgba(255,255,255,0.65)_0%,_rgba(249,198,223,0.35)_38%,_rgba(74,18,52,0.85)_100%)] border-2 border-white/85 shadow-[0_0_45px_rgba(255,228,242,0.75),inset_0_0_25px_rgba(255,255,255,0.65)] flex items-center justify-center transition-transform duration-500 group-hover:scale-105 group-active:scale-95 overflow-hidden">
+                        
+                        <!-- Luna Creciente de Plata y Estrella Colgante dentro del Cristal -->
+                        <svg class="w-24 h-24 overflow-visible" viewBox="0 0 100 100">
+                            <defs>
+                                <linearGradient id="locketMoonSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="55%" stop-color="#e2e8f0"/>
+                                    <stop offset="100%" stop-color="#f9c6df"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Luna creciente -->
+                            <path d="M62 16 A 34 34 0 1 0 82 72 A 27 27 0 1 1 62 16 Z" fill="url(#locketMoonSilver)"/>
+                            <!-- Hilo de plata y estrella colgando de la punta de la luna -->
+                            <line x1="62" y1="17" x2="62" y2="42" stroke="#ffffff" stroke-width="1" stroke-dasharray="1.5 1.5"/>
+                            <path d="M62 40 L65 48 L73 50 L65 52 L62 60 L59 52 L51 50 L59 48 Z" fill="#ffffff"/>
+                            <!-- Nube rosita en la base de la esfera -->
+                            <path d="M18 82 Q28 70 42 76 Q52 66 66 75 Q78 70 84 82 Z" fill="#fce2ef" opacity="0.88"/>
+                        </svg>
+
+                        <!-- Reflejo curvo de cristal -->
+                        <div class="absolute top-2.5 left-5 w-10 h-5 rounded-full bg-white/55 -rotate-25 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- Botón Llave de Ensueño -->
+                <div class="mt-3 px-8 py-3.5 rounded-full bg-white text-velvet-950 font-serif font-bold text-sm tracking-[0.22em] uppercase shadow-[0_12px_30px_rgba(36,9,25,0.55)] border-2 border-rosecloud-300 flex items-center gap-2.5 transition-all duration-300 group-hover:bg-rosecloud-100 group-hover:-translate-y-0.5 group-active:scale-95 pearl-sheen">
+                    <span class="text-rosecloud-600">✦</span>
+                    <span>Toca para Soñar</span>
+                    <span class="text-rosecloud-600">✦</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL DE LA INVITACIÓN
+         ========================================== -->
+    <main class="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 pb-24">
+
+        <!-- MÓVIL DE ESTRELLAS DE PLATA COLGANDO DEL CIELO -->
+        <div class="flex justify-between items-start max-w-md mx-auto px-6 pointer-events-none select-none">
+            <div class="flex flex-col items-center origin-top animate-sway-slow">
+                <div class="w-[1px] h-16 bg-gradient-to-b from-white/80 to-rosecloud-200/60"></div>
+                <span class="text-white text-lg leading-none">★</span>
+            </div>
+            <div class="flex flex-col items-center origin-top animate-sway-alt">
+                <div class="w-[1px] h-28 bg-gradient-to-b from-white/80 to-rosecloud-200/60"></div>
+                <span class="text-rosecloud-200 text-xl leading-none">✦</span>
+            </div>
+            <div class="flex flex-col items-center origin-top animate-sway-slow">
+                <div class="w-[1px] h-12 bg-gradient-to-b from-white/80 to-rosecloud-200/60"></div>
+                <span class="text-white text-base leading-none">✦</span>
+            </div>
+            <div class="flex flex-col items-center origin-top animate-sway-alt">
+                <div class="w-[1px] h-24 bg-gradient-to-b from-white/80 to-rosecloud-200/60"></div>
+                <span class="text-white text-lg leading-none">★</span>
+            </div>
+        </div>
+
+        <!-- 1. PORTADA HERO: LUNA CRECIENTE DE PLATA & ARCO DE ALTA COSTURA -->
+        <section class="min-h-[90vh] flex flex-col items-center justify-center text-center pt-2 pb-12">
+
+            <!-- Ilustración Central: Gran Luna de Plata Acunando los XV entre Nubes Rosas -->
+            <div onclick="makeAWishShower()" title="Toca la luna para pedir un deseo"
+                class="relative w-64 h-60 sm:w-72 sm:h-64 mx-auto cursor-pointer select-none animate-float-moon will-change-transform">
+                <svg viewBox="0 0 280 250" class="w-full h-full overflow-visible">
+                    <defs>
+                        <linearGradient id="heroSilverMoon" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#f1f5f9"/>
+                            <stop offset="80%" stop-color="#cbd5e1"/>
+                            <stop offset="100%" stop-color="#f9c6df"/>
+                        </linearGradient>
+                        <linearGradient id="heroCloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="65%" stop-color="#fce2ef"/>
+                            <stop offset="100%" stop-color="#f49ac6"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Aureola punteada detrás de la luna -->
+                    <circle cx="140" cy="122" r="98" fill="none" stroke="#fce2ef" stroke-width="1" stroke-dasharray="3 6" opacity="0.65"/>
+
+                    <!-- Gran Luna Creciente Plateada -->
+                    <path d="M168 24 A 86 86 0 1 0 222 172 A 68 68 0 1 1 168 24 Z"
+                        fill="url(#heroSilverMoon)" stroke="#ffffff" stroke-width="1.5"/>
+
+                    <!-- Corona Real Plateada sobre el "15" -->
+                    <path d="M118 86 L127 68 L139 80 L148 60 L157 80 L169 68 L178 86 Z"
+                        fill="#ffffff" stroke="#f9c6df" stroke-width="1.2"/>
+                    <circle cx="148" cy="56" r="3" fill="#ffffff"/>
+
+                    <!-- Número 15 Acunado en la Luna -->
+                    <text x="150" y="148" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-style="italic" font-size="82"
+                        fill="#ffffff" stroke="#f9c6df" stroke-width="1.5">
+                        15
+                    </text>
+
+                    <!-- Estrellita colgando de la punta superior de la luna -->
+                    <line x1="168" y1="25" x2="168" y2="52" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 2"/>
+                    <path d="M168 50 L171 58 L179 61 L171 64 L168 72 L165 64 L157 61 L165 58 Z" fill="#ffffff"/>
+
+                    <!-- Nubes esponjosas rosas abrazando la base de la luna -->
+                    <path d="M44 205 Q65 174 98 186 Q124 156 160 180 Q192 160 220 186 Q242 178 250 205 Z"
+                        fill="url(#heroCloudGrad)" opacity="0.95"/>
+
+                    <!-- Destellos diamante alrededor -->
+                    <path d="M52 72 L55 82 L65 85 L55 88 L52 98 L49 88 L39 85 L49 82 Z" fill="#ffffff"/>
+                    <path d="M235 96 L238 104 L246 107 L238 110 L235 118 L232 110 L224 107 L232 104 Z" fill="#fce2ef"/>
+                </svg>
+            </div>
+
+            <p class="font-serif italic text-base sm:text-lg tracking-[0.25em] text-rosecloud-100 mt-1">
+                Mis Quince Años
+            </p>
+
+            <h1 class="font-script text-7xl sm:text-9xl text-white drop-shadow-[0_6px_28px_rgba(59,16,41,0.65)] leading-none py-2">
+                Ailin
+            </h1>
+
+            <p class="max-w-md mx-auto font-serif italic text-lg sm:text-xl text-rosecloud-100 leading-relaxed mt-2 mb-8 px-2">
+                “Entre nubes rosadas y destellos de plata, el sueño que tanto imaginé está por hacerse realidad, y quiero vivirlo junto a ti.”
+            </p>
+
+            <!-- Tarjeta Perlada de Fecha Estilo Alta Costura -->
+            <div class="w-full max-w-md pearl-couture-card rounded-full py-4 px-6 border-2 border-white flex items-center justify-between shadow-2xl">
+                <div class="flex-1 text-right pr-4 border-r border-rosecloud-300">
+                    <span class="block font-serif font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-velvet-800">Sábado</span>
+                    <span class="block text-[11px] text-rosecloud-600 font-medium">Diciembre</span>
+                </div>
+                <div class="px-5 text-center">
+                    <span class="block font-serif text-4xl sm:text-5xl font-bold text-velvet-950 leading-none">19</span>
+                </div>
+                <div class="flex-1 text-left pl-4 border-l border-rosecloud-300">
+                    <span class="block font-serif font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-velvet-800">2026</span>
+                    <span class="block text-[11px] text-rosecloud-600 font-medium">6:00 P.M.</span>
+                </div>
+            </div>
+
+            <!-- Indicador de Scroll -->
+            <div class="mt-9 flex flex-col items-center gap-1 text-rosecloud-100 text-[11px] tracking-[0.28em] uppercase">
+                <span>Desliza suavemente</span>
+                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2. MIS PAPÁS Y MIS PADRINOS (TARJETA CATEDRAL PERLADA) -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10">
+            <div class="pearl-couture-card rounded-t-[130px] rounded-b-3xl p-8 sm:p-12 text-center relative border-2 border-white">
+                <!-- Marco interno fino rosa y plata -->
+                <div class="absolute inset-3 rounded-t-[120px] rounded-b-2xl border border-rosecloud-300/80 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="text-rosecloud-500 text-2xl">✦</span>
+                    <p class="font-serif italic text-base sm:text-lg text-velvet-700 mt-1">
+                        Con la bendición de Dios y el amor incondicional de
+                    </p>
+                    <h2 class="font-script text-5xl sm:text-6xl text-velvet-900 mt-1 mb-8">
+                        Mi Familia
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <!-- Mis Papás -->
+                        <div class="bg-white/80 rounded-2xl p-6 border border-rosecloud-200 shadow-sm">
+                            <p class="font-serif text-xs tracking-[0.3em] uppercase text-rosecloud-600 font-bold mb-3">
+                                ✦ Mis Papás ✦
+                            </p>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-velvet-950">Noemí Escobedo</p>
+                            <span class="block font-script text-3xl text-rosecloud-500 my-0.5">&amp;</span>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-velvet-950">Fernando Hernández</p>
+                        </div>
+
+                        <!-- Mis Padrinos -->
+                        <div class="bg-white/80 rounded-2xl p-6 border border-moon-300 shadow-sm">
+                            <p class="font-serif text-xs tracking-[0.3em] uppercase text-velvet-700 font-bold mb-3">
+                                ★ Mis Padrinos ★
+                            </p>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-velvet-950">Brenda Sarahí Durán</p>
+                            <span class="block font-script text-3xl text-rosecloud-500 my-0.5">&amp;</span>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-velvet-950">Adam Durán</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CUENTA REGRESIVA BAJO LA LUNA -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10 text-center">
+            <h2 class="font-script text-5xl sm:text-6xl text-white drop-shadow mb-1">Cuenta Regresiva</h2>
+            <p class="font-serif italic text-base sm:text-lg text-rosecloud-100 mb-7">
+                Cada segundo nos acerca a esta noche mágica
+            </p>
+
+            <div class="grid grid-cols-4 gap-3 sm:gap-4 max-w-md mx-auto">
+                <div class="pearl-couture-card rounded-t-full rounded-b-2xl pt-6 pb-4 px-2 border-2 border-white">
+                    <span id="cd-days" class="block font-serif text-3xl sm:text-4xl font-bold text-velvet-950">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rosecloud-600 font-semibold mt-1 block">Días</span>
+                </div>
+                <div class="pearl-couture-card rounded-t-full rounded-b-2xl pt-6 pb-4 px-2 border-2 border-white">
+                    <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl font-bold text-velvet-950">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rosecloud-600 font-semibold mt-1 block">Horas</span>
+                </div>
+                <div class="pearl-couture-card rounded-t-full rounded-b-2xl pt-6 pb-4 px-2 border-2 border-white">
+                    <span id="cd-mins" class="block font-serif text-3xl sm:text-4xl font-bold text-velvet-950">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rosecloud-600 font-semibold mt-1 block">Min</span>
+                </div>
+                <div class="pearl-couture-card rounded-t-full rounded-b-2xl pt-6 pb-4 px-2 border-2 border-white">
+                    <span id="cd-secs" class="block font-serif text-3xl sm:text-4xl font-bold text-rosecloud-600">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-velvet-700 font-semibold mt-1 block">Seg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CEREMONIA Y RECEPCIÓN -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10 text-center">
+            <h2 class="font-script text-5xl sm:text-6xl text-white drop-shadow mb-1">Dónde &amp; Cuándo</h2>
+            <p class="font-serif italic text-base sm:text-lg text-rosecloud-100 mb-8">
+                Dos momentos inolvidables bajo el mismo cielo
+            </p>
+
+            <div class="grid grid-cols-1 gap-7">
+                <!-- MISA -->
+                <div class="pearl-couture-card rounded-3xl p-7 sm:p-9 border-2 border-white relative">
+                    <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/70 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-block px-4 py-1 rounded-full bg-rosecloud-200/80 text-velvet-900 text-[11px] font-bold tracking-[0.22em] uppercase mb-4">
+                            ✦ Ceremonia Religiosa ✦
+                        </span>
+
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-velvet-800 to-rosecloud-600 text-white flex items-center justify-center shadow-md">
+                            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                                <path d="M18 12.22V9l-5-2.5V5h2V3h-2V1h-2v2H9v2h2v1.5L6 9v3.22L2 14v8h8v-5h4v5h8v-8l-4-1.78zM12 13.5c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold">
+                            Parroquia del Sagrado Corazón de Jesús
+                        </h3>
+                        <p class="font-serif text-xl text-rosecloud-600 font-bold tracking-widest my-2">
+                            6:00 P.M.
+                        </p>
+                        <p class="text-sm text-velvet-800/90 leading-relaxed max-w-md mx-auto mb-6">
+                            P.º de España 31, Lomas Verdes 3ra Secc, 53120 Naucalpan de Juárez, Estado de México.
+                        </p>
+
+                        <a href="https://maps.app.goo.gl/7DyHrJ7oPhDvh9H17" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-semibold text-xs tracking-[0.2em] uppercase shadow-lg transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 pearl-sheen">
+                            <svg class="w-4 h-4 text-rosecloud-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Abrir Mapa de la Misa
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RECEPCIÓN -->
+                <div class="pearl-couture-card rounded-3xl p-7 sm:p-9 border-2 border-white relative">
+                    <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/70 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-block px-4 py-1 rounded-full bg-velvet-900 text-rosecloud-200 text-[11px] font-bold tracking-[0.22em] uppercase mb-4">
+                            🌙 Recepción &amp; Gran Velada 🌙
+                        </span>
+
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-rosecloud-500 to-velvet-800 text-white flex items-center justify-center shadow-md">
+                            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                                <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold">
+                            Jardín de los Laureles
+                        </h3>
+                        <p class="font-serif text-xl text-rosecloud-600 font-bold tracking-widest my-2">
+                            7:30 P.M.
+                        </p>
+                        <p class="text-sm text-velvet-800/90 leading-relaxed max-w-md mx-auto mb-6">
+                            Cam. a San Mateo Nopala 65, Santiago Occipaco, 53250 Naucalpan de Juárez, Estado de México.
+                        </p>
+
+                        <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDVFeohUD0oURxmuluKd1OwM" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-semibold text-xs tracking-[0.2em] uppercase shadow-lg transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 pearl-sheen">
+                            <svg class="w-4 h-4 text-rosecloud-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Abrir Mapa del Salón
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CÓDIGO DE VESTIMENTA -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10 text-center">
+            <div class="pearl-couture-card rounded-3xl p-7 sm:p-10 border-2 border-white relative">
+                <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/70 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <p class="text-xs uppercase tracking-[0.3em] text-rosecloud-600 font-bold mb-1">Código de Vestimenta</p>
+                    <h2 class="font-script text-5xl sm:text-6xl text-velvet-950 mb-4">Dress Code</h2>
+
+                    <div class="flex items-center justify-center gap-4 mb-3 text-velvet-800">
+                        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3l3 3 3-3m-6 0L5 7v14h14V7l-4-4M9 3v4l3 3 3-3V3M12 10v11"/>
+                        </svg>
+                        <span class="text-rosecloud-500 text-xl">✦</span>
+                        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l-1.5 6L19 21H5l5.5-12L9 3z"/>
+                        </svg>
+                    </div>
+
+                    <p class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.25em] uppercase text-velvet-950 mb-6">
+                        Formal
+                    </p>
+
+                    <!-- Aviso Reservado para Ailin -->
+                    <div class="bg-gradient-to-r from-velvet-900 via-velvet-800 to-velvet-900 text-white rounded-2xl p-5 sm:p-6 max-w-lg mx-auto shadow-lg border border-rosecloud-300/50">
+                        <p class="font-serif text-xs tracking-[0.28em] uppercase text-rosecloud-300 font-bold mb-2">
+                            ★ Petición Especial ★
+                        </p>
+                        <p class="text-sm sm:text-base text-rosecloud-50 leading-relaxed">
+                            Les pedimos amablemente reservar el <strong class="text-rosecloud-300 font-semibold">color rosa</strong> y los <strong class="text-moon-200 font-semibold">brillos plateados</strong> exclusivamente para nuestra quinceañera.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SUGERENCIA DE REGALO (LLUVIA DE SOBRES + BBVA) -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10 text-center">
+            <div class="pearl-couture-card rounded-3xl p-7 sm:p-10 border-2 border-white relative">
+                <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/70 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <p class="text-xs uppercase tracking-[0.3em] text-rosecloud-600 font-bold mb-1">Detalle de Corazón</p>
+                    <h2 class="font-script text-5xl sm:text-6xl text-velvet-950 mb-3">Sugerencia de Regalo</h2>
+
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-rosecloud-200/70 text-velvet-900 flex items-center justify-center">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <rect x="2" y="4" width="20" height="16" rx="3"/>
+                            <path d="M2 6l10 7 10-7"/>
+                        </svg>
+                    </div>
+
+                    <p class="font-serif text-xl font-bold text-velvet-900 mb-2">
+                        Lluvia de Sobres o Transferencia
+                    </p>
+                    <p class="text-sm sm:text-base text-velvet-800/90 leading-relaxed max-w-lg mx-auto mb-6">
+                        Tu presencia es el regalo más valioso en mis XV años. Si deseas hacerme un obsequio, contaremos con un cofre para <strong class="text-velvet-950">lluvia de sobres</strong> en la recepción, o puedes realizar una transferencia bancaria:
+                    </p>
+
+                    <!-- Tarjeta Bancaria BBVA -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-rosecloud-300 text-left max-w-md mx-auto space-y-4 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-rosecloud-200 pb-3">
+                            <span class="text-xs uppercase tracking-widest text-rosecloud-600 font-semibold">Banco</span>
+                            <span class="font-serif text-lg font-bold text-velvet-950 tracking-wider">BBVA</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rosecloud-200 pb-3">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-widest text-velvet-700/70 font-semibold">Cuenta</span>
+                                <span class="font-mono text-base sm:text-lg font-bold text-velvet-950 tracking-wider">1572128545</span>
+                            </div>
+                            <button type="button" onclick="copyTextSafe('1572128545', 'Número de cuenta copiado ✨')"
+                                class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-rosecloud-200 hover:bg-velvet-900 hover:text-white text-velvet-950 text-xs font-bold tracking-wider uppercase transition-colors">
+                                Copiar
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-widest text-velvet-700/70 font-semibold">CLABE Interbancaria</span>
+                                <span class="font-mono text-sm sm:text-base font-bold text-velvet-950 tracking-wider break-all">012180015721285450</span>
+                            </div>
+                            <button type="button" onclick="copyTextSafe('012180015721285450', 'CLABE copiada ✨')"
+                                class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-rosecloud-200 hover:bg-velvet-900 hover:text-white text-velvet-950 text-xs font-bold tracking-wider uppercase transition-colors">
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BOLETO DE ENSUEÑO Y CONFIRMACIÓN DE ASISTENCIA -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10 text-center">
+            <h2 class="font-script text-5xl sm:text-6xl text-white drop-shadow mb-1">Pase &amp; Confirmación</h2>
+            <p class="font-serif italic text-base sm:text-lg text-rosecloud-100 mb-7">
+                Hemos reservado un lugar especial para ti
+            </p>
+
+            <!-- BOLETO VIP PERLADO CON MUESCAS -->
+            <div class="relative max-w-md mx-auto mb-8 pearl-couture-card rounded-3xl p-6 border-2 border-white overflow-hidden">
+                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-velvet-800 border-r-2 border-white"></div>
+                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-velvet-800 border-l-2 border-white"></div>
+
+                <p class="font-serif text-xs tracking-[0.3em] uppercase text-rosecloud-600 font-bold mb-1">
+                    🌙 Boleto Oficial XV Ailin 🌙
+                </p>
+                <h3 id="ticket-guest-name" class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold mb-3">
+                    Invitado Especial
+                </h3>
+
+                <div class="border-t-2 border-dashed border-rosecloud-300 my-3"></div>
+
+                <div class="flex items-center justify-center gap-3 py-1">
+                    <span class="text-rosecloud-500 text-xl">★</span>
+                    <div>
+                        <span class="block text-[11px] uppercase tracking-[0.22em] text-velvet-700 font-semibold">Núm. de Boletos Asignados</span>
+                        <span id="ticket-count-label" class="font-serif text-2xl sm:text-3xl font-bold text-velvet-950">
+                            Pase Personal
+                        </span>
+                    </div>
+                    <span class="text-rosecloud-500 text-xl">★</span>
+                </div>
+                <p class="text-[11px] text-velvet-700/75 mt-2">Sábado 19 de Diciembre de 2026 • Jardín de los Laureles</p>
+            </div>
+
+            <!-- FORMULARIO DE CONFIRMACIÓN -->
+            <div class="pearl-couture-card rounded-3xl p-7 sm:p-9 border-2 border-white max-w-lg mx-auto">
+                <p class="text-sm text-velvet-800 mb-6 leading-relaxed">
+                    Por favor, confírmanos tu asistencia para preparar cada detalle de esta velada.
+                </p>
+
+                <form id="rsvp-form" class="space-y-4 text-left">
+                    <div>
+                        <label for="rsvp-name" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
+                            Nombre o Familia
+                        </label>
+                        <input type="text" id="rsvp-name" name="Nombre" required placeholder="Ej. Familia Escobedo"
+                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 focus:outline-none focus:border-rosecloud-600 transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="rsvp-attendance" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
+                            ¿Podrás acompañarnos?
+                        </label>
+                        <select id="rsvp-attendance" name="Asistencia" required
+                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 focus:outline-none focus:border-rosecloud-600 transition-colors">
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="Sí asistiré">✨ Sí, asistiré con mucho gusto</option>
+                            <option value="No podré asistir">Lo siento, no podré asistir</option>
+                        </select>
+                    </div>
+
+                    <div id="tickets-confirm-group">
+                        <label for="rsvp-tickets" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
+                            Boletos a confirmar
+                        </label>
+                        <select id="rsvp-tickets" name="Boletos" required
+                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 focus:outline-none focus:border-rosecloud-600 transition-colors">
+                            <option value="1 boleto">1 boleto</option>
+                            <option value="2 boletos">2 boletos</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-message" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
+                            Dedicatoria para Ailin (Opcional)
+                        </label>
+                        <textarea id="rsvp-message" name="Mensaje" rows="3" placeholder="Déjale tus buenos deseos..."
+                            class="w-full px-4 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 focus:outline-none focus:border-rosecloud-600 transition-colors resize-none"></textarea>
+                    </div>
+
+                    <input type="hidden" id="rsvp-assigned-hidden" name="BoletosAsignados" value="Sin especificar">
+
+                    <button type="submit" id="rsvp-submit-btn"
+                        class="w-full py-4 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-serif font-bold text-sm tracking-[0.22em] uppercase shadow-xl transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 pearl-sheen">
+                        Enviar Confirmación
+                    </button>
+                </form>
+
+                <!-- Confirmación Exitosa -->
+                <div id="rsvp-success" class="hidden py-6 text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rosecloud-200 text-velvet-900 flex items-center justify-center text-3xl">
+                        🌙
+                    </div>
+                    <h4 class="font-script text-5xl text-velvet-950 mb-2">¡Gracias por confirmar!</h4>
+                    <p class="text-sm text-velvet-800 leading-relaxed">
+                        Tu lugar está listo para compartir juntos esta noche de ensueño.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. GENERADOR DE PASES OCULTO PARA ORGANIZADOR (?admin=1) -->
+        <section id="admin-link-generator" class="hidden py-8">
+            <div class="pearl-couture-card border-2 border-dashed border-rosecloud-500 rounded-3xl p-6 sm:p-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-velvet-900 text-rosecloud-200 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    Modo Organizador Activo
+                </span>
+                <h3 class="font-serif text-2xl text-velvet-950 font-bold mb-1">Generador de Pases Personalizados</h3>
+                <p class="text-xs text-velvet-700 mb-5">
+                    Ingresa el nombre del invitado o familia y el número de boletos para obtener su link personalizado.
+                </p>
+
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-velvet-800 font-bold mb-1">Invitado / Familia</label>
+                        <input type="text" id="gen-guest" placeholder="Ej. Familia Durán"
+                            class="w-full px-4 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-velvet-800 font-bold mb-1">Boletos Asignados</label>
+                        <input type="number" id="gen-tickets" min="1" max="20" value="2"
+                            class="w-full px-4 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 text-sm">
+                    </div>
+                    <button type="button" onclick="generateGuestLink()"
+                        class="w-full py-3.5 rounded-full bg-velvet-900 text-white font-bold text-xs uppercase tracking-widest hover:bg-velvet-800 transition-colors">
+                        Generar y Copiar Enlace
+                    </button>
+                    <div id="gen-result-box" class="hidden p-3 rounded-xl bg-rosecloud-100 border border-rosecloud-300 text-xs text-velvet-900 break-all"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CIERRE -->
+        <footer class="pt-10 pb-8 text-center">
+            <p class="font-script text-6xl sm:text-7xl text-white drop-shadow mb-2">Con cariño, Ailin</p>
+            <p class="font-serif text-xs tracking-[0.35em] uppercase text-rosecloud-100 font-semibold">
+                ✦ Mis XV Años • 19 Diciembre 2026 ✦
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- ==========================================
+         LÓGICA INTERACTIVA Y MOTOR DE ENSUEÑO (JS)
+         ========================================== -->
+    <script>
+        // URL de Google Apps Script (Pega aquí el enlace /exec cuando conectes tu hoja de Excel)
+        const SCRIPT_URL = "";
+
+        // --------------------------------------------------
+        // 1. TOAST ELEGANTE (SIN USAR ALERT)
+        // --------------------------------------------------
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const text = document.getElementById('toast-text');
+            if (!toast || !text) return;
+
+            text.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        // --------------------------------------------------
+        // 2. COPIADO DE CUENTA Y CLABE COMPATIBLE CON IFRAME/MÓVIL
+        // --------------------------------------------------
+        function copyTextSafe(value, successMsg) {
+            try {
+                const area = document.createElement('textarea');
+                area.value = value;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                document.body.removeChild(area);
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Mantén presionado el número para copiarlo');
+            }
+        }
+
+        // --------------------------------------------------
+        // 3. APERTURA DE TELÓN DE NUBES Y MÚSICA DESDE EL SEGUNDO 1
+        // --------------------------------------------------
+        const audio = document.getElementById('bg-music');
+        const musicPausedIcon = document.getElementById('music-icon-paused');
+        const musicBars = document.getElementById('music-bars');
+        let audioInitialized = false;
+
+        function setAudioAtOne() {
+            if (!audio) return;
+            try {
+                if (audio.readyState >= 1) {
+                    audio.currentTime = 1;
+                } else {
+                    audio.addEventListener('loadedmetadata', () => {
+                        try { audio.currentTime = 1; } catch (e) {}
+                    }, { once: true });
+                }
+            } catch (e) {}
+        }
+
+        if (audio) {
+            audio.addEventListener('ended', () => {
+                try {
+                    audio.currentTime = 1;
+                    audio.play().catch(() => {});
+                } catch (e) {}
+            });
+        }
+
+        function refreshMusicButton(playing) {
+            if (playing) {
+                musicPausedIcon.classList.add('hidden');
+                musicBars.classList.remove('hidden');
+                musicBars.classList.add('flex');
+            } else {
+                musicPausedIcon.classList.remove('hidden');
+                musicBars.classList.add('hidden');
+                musicBars.classList.remove('flex');
+            }
+        }
+
+        function openDreamInvitation() {
+            const intro = document.getElementById('dream-intro');
+            const curtainTop = document.getElementById('cloud-curtain-top');
+            const curtainBottom = document.getElementById('cloud-curtain-bottom');
+            const centerUI = document.getElementById('locket-center-ui');
+
+            // Liberar el scroll al instante (0ms) para fluidez total en celulares
+            if (intro) intro.classList.add('pointer-events-none');
+            if (centerUI) centerUI.classList.add('scale-110', 'opacity-0');
+            if (curtainTop) curtainTop.classList.add('-translate-y-full');
+            if (curtainBottom) curtainBottom.classList.add('translate-y-full');
+
+            if (intro) {
+                setTimeout(() => { intro.style.display = 'none'; }, 1050);
+            }
+
+            startDreamAudio();
+            makeAWishShower();
+        }
+
+        function startDreamAudio() {
+            if (!audio || audioInitialized) return;
+            try {
+                setAudioAtOne();
+                const p = audio.play();
+                if (p !== undefined) {
+                    p.then(() => {
+                        if (audio.currentTime < 0.8) {
+                            try { audio.currentTime = 1; } catch (e) {}
+                        }
+                        audioInitialized = true;
+                        refreshMusicButton(true);
+                    }).catch(() => {
+                        refreshMusicButton(false);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleMusic() {
+            if (!audio) return;
+            try {
+                if (audio.paused) {
+                    if (!audioInitialized) setAudioAtOne();
+                    audio.play().then(() => {
+                        if (!audioInitialized && audio.currentTime < 0.8) {
+                            try { audio.currentTime = 1; } catch (e) {}
+                        }
+                        audioInitialized = true;
+                        refreshMusicButton(true);
+                    }).catch(() => {
+                        showToast('Coloca el archivo ailin.mp3 en tu carpeta');
+                    });
+                } else {
+                    audio.pause();
+                    refreshMusicButton(false);
+                }
+            } catch (e) {}
+        }
+
+        // --------------------------------------------------
+        // 4. LECTURA DE INVITADO Y BOLETOS ASIGNADOS POR URL
+        // --------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const invitado = params.get('invitado');
+            const boletosRaw = params.get('boletos') || params.get('pases');
+            const isAdmin = params.get('admin') === '1';
+
+            if (isAdmin) {
+                const genPanel = document.getElementById('admin-link-generator');
+                if (genPanel) genPanel.classList.remove('hidden');
+            }
+
+            if (invitado) {
+                const clean = invitado.trim();
+                document.getElementById('envelope-guest-name').textContent = clean;
+                document.getElementById('ticket-guest-name').textContent = clean;
+                document.getElementById('rsvp-name').value = clean;
+            }
+
+            const selectTickets = document.getElementById('rsvp-tickets');
+            const hiddenAssigned = document.getElementById('rsvp-assigned-hidden');
+
+            if (boletosRaw) {
+                const count = parseInt(boletosRaw, 10);
+                if (!isNaN(count) && count > 0) {
+                    const txt = count === 1 ? '1 Boleto Válido' : `${count} Boletos Válidos`;
+                    document.getElementById('envelope-tickets-pill').classList.remove('hidden');
+                    document.getElementById('envelope-tickets-text').textContent = txt;
+                    document.getElementById('ticket-count-label').textContent = txt;
+                    hiddenAssigned.value = String(count);
+
+                    selectTickets.innerHTML = '';
+                    for (let i = count; i >= 1; i--) {
+                        const opt = document.createElement('option');
+                        opt.value = i === 1 ? '1 boleto' : `${i} boletos`;
+                        opt.textContent = i === count
+                            ? (i === 1 ? '1 boleto (Asignado)' : `${i} boletos (Todos los asignados)`)
+                            : (i === 1 ? 'Solo 1 boleto' : `${i} boletos`);
+                        selectTickets.appendChild(opt);
+                    }
+                }
+            } else {
+                selectTickets.innerHTML = `
+                    <option value="1 boleto">1 boleto</option>
+                    <option value="2 boletos" selected>2 boletos</option>
+                    <option value="3 boletos">3 boletos</option>
+                    <option value="4 boletos">4 boletos</option>
+                `;
+            }
+
+            const attSelect = document.getElementById('rsvp-attendance');
+            const ticketsWrap = document.getElementById('tickets-confirm-group');
+            attSelect.addEventListener('change', () => {
+                if (attSelect.value === 'No podré asistir') {
+                    ticketsWrap.classList.add('hidden');
+                } else {
+                    ticketsWrap.classList.remove('hidden');
+                }
+            });
+        });
+
+        function generateGuestLink() {
+            const guest = document.getElementById('gen-guest').value.trim();
+            const tickets = document.getElementById('gen-tickets').value.trim() || '2';
+            if (!guest) {
+                showToast('Ingresa el nombre del invitado');
+                return;
+            }
+            const base = window.location.origin + window.location.pathname;
+            const link = `${base}?invitado=${encodeURIComponent(guest)}&boletos=${encodeURIComponent(tickets)}`;
+            const box = document.getElementById('gen-result-box');
+            box.textContent = link;
+            box.classList.remove('hidden');
+            copyTextSafe(link, '¡Enlace de invitado copiado! ✨');
+        }
+
+        // --------------------------------------------------
+        // 5. CUENTA REGRESIVA (19 DICIEMBRE 2026, 6:00 PM)
+        // --------------------------------------------------
+        const targetTime = new Date('2026-12-19T18:00:00').getTime();
+
+        function tickCountdown() {
+            const diff = targetTime - Date.now();
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+
+        // --------------------------------------------------
+        // 6. MOTOR DE ENSUEÑO EN CANVAS (BOKEH ROMÁNTICO, CONSTELACIONES Y ESTRELLAS DE PLATA)
+        // --------------------------------------------------
+        const canvas = document.getElementById('dream-canvas');
+        const ctx = canvas.getContext('2d');
+        let bokehOrbs = [];
+        let twinkleDust = [];
+        let wishMeteors = [];
+        let magicSparks = [];
+
+        function resizeDreamCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeDreamCanvas, { passive: true });
+        resizeDreamCanvas();
+
+        // Pre-renderizado de estrellas de 8 puntas para cero lag en celular
+        function buildStarSprite(glowColor, coreTint) {
+            const cnv = document.createElement('canvas');
+            cnv.width = 64;
+            cnv.height = 64;
+            const c = cnv.getContext('2d');
+            const mid = 32;
+
+            const g = c.createRadialGradient(mid, mid, 0, mid, mid, 28);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.2, coreTint);
+            g.addColorStop(0.5, glowColor);
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            c.fillStyle = g;
+            c.beginPath();
+            c.arc(mid, mid, 28, 0, Math.PI * 2);
+            c.fill();
+
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.moveTo(mid, 2);
+            c.lineTo(mid + 2.1, mid - 2.1);
+            c.lineTo(62, mid);
+            c.lineTo(mid + 2.1, mid + 2.1);
+            c.lineTo(mid, 62);
+            c.lineTo(mid - 2.1, mid + 2.1);
+            c.lineTo(2, mid);
+            c.lineTo(mid - 2.1, mid - 2.1);
+            c.closePath();
+            c.fill();
+
+            c.save();
+            c.translate(mid, mid);
+            c.rotate(Math.PI / 4);
+            c.globalAlpha = 0.72;
+            c.beginPath();
+            c.moveTo(0, -15);
+            c.lineTo(1.2, -1.2);
+            c.lineTo(15, 0);
+            c.lineTo(1.2, 1.2);
+            c.lineTo(0, 15);
+            c.lineTo(-1.2, 1.2);
+            c.lineTo(-15, 0);
+            c.lineTo(-1.2, -1.2);
+            c.closePath();
+            c.fill();
+            c.restore();
+
+            return cnv;
+        }
+
+        // Pre-renderizado de esferas Bokeh suaves (efecto cinematográfico de ensueño)
+        function buildBokehSprite(hexColor) {
+            const cnv = document.createElement('canvas');
+            cnv.width = 80;
+            cnv.height = 80;
+            const c = cnv.getContext('2d');
+            const g = c.createRadialGradient(40, 40, 4, 40, 40, 38);
+            g.addColorStop(0, hexColor);
+            g.addColorStop(0.7, hexColor);
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            c.fillStyle = g;
+            c.beginPath();
+            c.arc(40, 40, 38, 0, Math.PI * 2);
+            c.fill();
+            return cnv;
+        }
+
+        const sprites = {
+            silverStar: buildStarSprite('rgba(255, 255, 255, 0.45)', '#f8fafc'),
+            blushStar: buildStarSprite('rgba(249, 198, 223, 0.48)', '#fce2ef'),
+            bokehPink: buildBokehSprite('rgba(252, 226, 239, 0.16)'),
+            bokehWhite: buildBokehSprite('rgba(255, 255, 255, 0.14)')
+        };
+
+        // Constelaciones Románticas en el Cielo
+        const dreamConstellations = [
+            {
+                // Mariposa Astral Superior Izquierda
+                ax: 0.16, ay: 0.22, sc: 95, seed: 0.5,
+                pts: [
+                    { x: 0, y: 0, s: 1.15, p: 0.2 },
+                    { x: -0.65, y: -0.48, s: 1.0, p: 1.4 },
+                    { x: -0.52, y: 0.36, s: 0.85, p: 2.3 },
+                    { x: 0.65, y: -0.48, s: 1.0, p: 0.9 },
+                    { x: 0.52, y: 0.36, s: 0.85, p: 2.9 }
+                ],
+                lines: [[0,1], [1,2], [2,0], [0,3], [3,4], [4,0]]
+            },
+            {
+                // Corazón de Estrellas Superior Derecha
+                ax: 0.84, ay: 0.24, sc: 92, seed: 2.2,
+                pts: [
+                    { x: 0, y: -0.18, s: 0.9, p: 1.1 },
+                    { x: -0.45, y: -0.52, s: 1.05, p: 0.4 },
+                    { x: -0.72, y: -0.02, s: 0.88, p: 2.1 },
+                    { x: 0, y: 0.64, s: 1.25, p: 1.8 },
+                    { x: 0.72, y: -0.02, s: 0.88, p: 3.0 },
+                    { x: 0.45, y: -0.52, s: 1.05, p: 0.7 }
+                ],
+                lines: [[0,1], [1,2], [2,3], [3,4], [4,5], [5,0]]
+            },
+            {
+                // Corona Lunar Inferior Izquierda
+                ax: 0.15, ay: 0.68, sc: 95, seed: 3.8,
+                pts: [
+                    { x: -0.75, y: 0.25, s: 0.85, p: 0.3 },
+                    { x: -0.48, y: -0.35, s: 1.0, p: 1.6 },
+                    { x: 0, y: -0.55, s: 1.2, p: 2.5 },
+                    { x: 0.48, y: -0.35, s: 1.0, p: 0.8 },
+                    { x: 0.75, y: 0.25, s: 0.85, p: 2.0 }
+                ],
+                lines: [[0,1], [1,2], [2,3], [3,4], [0,4]]
+            }
+        ];
+
+        // Inicializar luces Bokeh suaves y estrellas titilantes
+        for (let i = 0; i < 16; i++) {
+            bokehOrbs.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 75 + 45,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: -(Math.random() * 0.25 + 0.08),
+                isWhite: Math.random() > 0.5
+            });
+        }
+
+        for (let i = 0; i < 42; i++) {
+            twinkleDust.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 0.55 + 0.45,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.035 + 0.015,
+                vy: -(Math.random() * 0.18 + 0.04),
+                isBlush: Math.random() > 0.55
+            });
+        }
+
+        function spawnWishMeteor(customStartY) {
+            if (wishMeteors.length > 6) return;
+            const sx = Math.random() * canvas.width * 0.8 + canvas.width * 0.2;
+            const sy = customStartY !== undefined ? customStartY : Math.random() * canvas.height * 0.42;
+            const spd = Math.random() * 5.5 + 6.5;
+            wishMeteors.push({
+                x: sx,
+                y: sy,
+                vx: -spd,
+                vy: spd * 0.55,
+                len: Math.random() * 75 + 60,
+                alpha: 1
+            });
+        }
+        setInterval(() => spawnWishMeteor(), 3200);
+
+        function burstDreamStars(cx, cy, total = 24) {
+            const x = cx !== undefined ? cx : canvas.width * 0.5;
+            const y = cy !== undefined ? cy : canvas.height * 0.28;
+            for (let i = 0; i < total; i++) {
+                const ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.2;
+                const spd = Math.random() * 3.8 + 1.4;
+                magicSparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    alpha: 1,
+                    size: Math.random() * 18 + 12,
+                    isBlush: i % 2 === 0
+                });
+            }
+            if (magicSparks.length > 130) magicSparks.splice(0, magicSparks.length - 130);
+        }
+
+        // Acción del botón "Pedir un Deseo": lluvia de estrellas fugaces + destellos lunares
+        function makeAWishShower() {
+            spawnWishMeteor(canvas.height * 0.12);
+            setTimeout(() => spawnWishMeteor(canvas.height * 0.22), 220);
+            setTimeout(() => spawnWishMeteor(canvas.height * 0.16), 460);
+            burstDreamStars(canvas.width * 0.5, canvas.height * 0.26, 26);
+            setTimeout(() => burstDreamStars(canvas.width * 0.3, canvas.height * 0.22, 18), 320);
+            setTimeout(() => burstDreamStars(canvas.width * 0.7, canvas.height * 0.24, 18), 600);
+        }
+
+        // Estela mágica suave al deslizar el dedo
+        let lastTouchSpark = 0;
+        function addFingerSpark(x, y) {
+            const now = performance.now();
+            if (now - lastTouchSpark < 45 || magicSparks.length > 120) return;
+            lastTouchSpark = now;
+            magicSparks.push({
+                x: x + (Math.random() - 0.5) * 12,
+                y: y + (Math.random() - 0.5) * 12,
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: -(Math.random() * 1 + 0.3),
+                alpha: 0.9,
+                size: Math.random() * 14 + 10,
+                isBlush: Math.random() > 0.5
+            });
+        }
+
+        window.addEventListener('mousemove', (e) => addFingerSpark(e.clientX, e.clientY), { passive: true });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                addFingerSpark(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        function renderDreamSky(ts = 0) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const t = ts * 0.001;
+            const mobileFactor = canvas.width < 640 ? 0.65 : 1;
+
+            // 1. Bokeh romántico desenfocado flotando
+            ctx.globalAlpha = 1;
+            for (let i = 0; i < bokehOrbs.length; i++) {
+                const b = bokehOrbs[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.y < -b.size) b.y = canvas.height + b.size;
+                if (b.x < -b.size) b.x = canvas.width + b.size;
+                if (b.x > canvas.width + b.size) b.x = -b.size;
+
+                const spr = b.isWhite ? sprites.bokehWhite : sprites.bokehPink;
+                ctx.drawImage(spr, b.x - b.size / 2, b.y - b.size / 2, b.size, b.size);
+            }
+
+            // 2. Estrellas deslumbrantes dispersas
+            for (let i = 0; i < twinkleDust.length; i++) {
+                const st = twinkleDust[i];
+                st.y += st.vy;
+                st.phase += st.speed;
+                if (st.y < -20) {
+                    st.y = canvas.height + 20;
+                    st.x = Math.random() * canvas.width;
+                }
+                const glow = (Math.sin(st.phase) + 1) * 0.5;
+                const sz = (16 * st.size) + glow * 14;
+                ctx.globalAlpha = 0.4 + glow * 0.6;
+                const spr = st.isBlush ? sprites.blushStar : sprites.silverStar;
+                ctx.drawImage(spr, st.x - sz / 2, st.y - sz / 2, sz, sz);
+            }
+
+            // 3. Constelaciones luminosas
+            ctx.lineWidth = 1;
+            for (let i = 0; i < dreamConstellations.length; i++) {
+                const con = dreamConstellations[i];
+                const ox = con.ax * canvas.width + Math.sin(t * 0.4 + con.seed) * 10;
+                const oy = con.ay * canvas.height + Math.cos(t * 0.35 + con.seed) * 8;
+                const sc = con.sc * mobileFactor;
+
+                const coords = con.pts.map(pt => ({
+                    x: ox + pt.x * sc,
+                    y: oy + pt.y * sc,
+                    s: pt.s,
+                    p: pt.p
+                }));
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.globalAlpha = 0.25 + 0.14 * Math.sin(t * 1.5 + con.seed);
+                ctx.beginPath();
+                for (let j = 0; j < con.lines.length; j++) {
+                    const [a, b] = con.lines[j];
+                    ctx.moveTo(coords[a].x, coords[a].y);
+                    ctx.lineTo(coords[b].x, coords[b].y);
+                }
+                ctx.stroke();
+
+                for (let j = 0; j < coords.length; j++) {
+                    const c = coords[j];
+                    const pulse = Math.sin(t * 2.3 + c.p * 2);
+                    const extra = pulse > 0.6 ? (pulse - 0.6) * 24 : 0;
+                    const dSize = (22 * c.s + extra) * (canvas.width < 640 ? 0.88 : 1);
+                    ctx.globalAlpha = 0.72 + 0.28 * ((pulse + 1) * 0.5);
+                    ctx.drawImage(sprites.silverStar, c.x - dSize / 2, c.y - dSize / 2, dSize, dSize);
+                }
+            }
+
+            // 4. Estrellas fugaces de los deseos
+            for (let i = wishMeteors.length - 1; i >= 0; i--) {
+                const m = wishMeteors[i];
+                m.x += m.vx;
+                m.y += m.vy;
+                m.alpha -= 0.015;
+                if (m.alpha <= 0 || m.x < -120 || m.y > canvas.height + 120) {
+                    wishMeteors.splice(i, 1);
+                    continue;
+                }
+                const tx = m.x - m.vx * (m.len / 8);
+                const ty = m.y - m.vy * (m.len / 8);
+                const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.4, '#fce2ef');
+                grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+                ctx.globalAlpha = m.alpha;
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(m.x, m.y);
+                ctx.lineTo(tx, ty);
+                ctx.stroke();
+
+                ctx.drawImage(sprites.silverStar, m.x - 14, m.y - 14, 28, 28);
+            }
+
+            // 5. Destellos interactivos
+            for (let i = magicSparks.length - 1; i >= 0; i--) {
+                const sp = magicSparks[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.025;
+                sp.alpha -= 0.022;
+                if (sp.alpha <= 0) {
+                    magicSparks.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = sp.alpha;
+                const spr = sp.isBlush ? sprites.blushStar : sprites.silverStar;
+                ctx.drawImage(spr, sp.x - sp.size / 2, sp.y - sp.size / 2, sp.size, sp.size);
+            }
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(renderDreamSky);
+        }
+        requestAnimationFrame(renderDreamSky);
+
+        // --------------------------------------------------
+        // 7. GLOBOS METÁLICOS DE LUNA CRECIENTE, ESTRELLA Y PERLA "XV" EN LOS MÁRGENES
+        // --------------------------------------------------
+        function initDreamBalloons() {
+            const container = document.getElementById('moon-balloons-layer');
+            if (!container) return;
+
+            function spawnBalloon(leftSide) {
+                const wrap = document.createElement('div');
+                wrap.className = 'absolute -bottom-44 animate-rise-dream will-change-transform';
+
+                const isLeft = leftSide !== undefined ? leftSide : Math.random() > 0.5;
+                const xPos = isLeft ? (Math.random() * 9 + 1) : (Math.random() * 9 + 85);
+                wrap.style.left = `${xPos}vw`;
+
+                const sc = (Math.random() * 0.32 + 0.68).toFixed(2);
+                const gid = 'mbg_' + Math.random().toString(36).slice(2, 8);
+                const kind = Math.random();
+
+                if (kind < 0.36) {
+                    // Globo Metálico de Luna Creciente Plateada
+                    wrap.innerHTML = `
+                        <svg width="${68 * sc}" height="${148 * sc}" viewBox="0 0 80 165" fill="none">
+                            <defs>
+                                <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="55%" stop-color="#e2e8f0"/>
+                                    <stop offset="100%" stop-color="#f9c6df"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M40 74 Q 35 108 44 136 T 38 162" stroke="rgba(255,255,255,0.6)" stroke-width="1.1" fill="none"/>
+                            <path d="M48 10 A 30 30 0 1 0 66 62 A 23 23 0 1 1 48 10 Z" fill="url(#${gid})" stroke="#ffffff" stroke-width="1"/>
+                        </svg>
+                    `;
+                } else if (kind < 0.72) {
+                    // Globo Estrella Rosa Pastel Nacarado
+                    wrap.innerHTML = `
+                        <svg width="${70 * sc}" height="${148 * sc}" viewBox="0 0 80 165" fill="none">
+                            <defs>
+                                <radialGradient id="${gid}" cx="35%" cy="30%" r="68%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="48%" stop-color="#fce2ef"/>
+                                    <stop offset="100%" stop-color="#e86aa7"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M40 74 Q 35 108 44 136 T 38 162" stroke="rgba(255,255,255,0.6)" stroke-width="1.1" fill="none"/>
+                            <path d="M40 6 L49 27 L72 29 L55 44 L60 67 L40 55 L20 67 L25 44 L8 29 L31 27 Z"
+                                  fill="url(#${gid})" stroke="#ffffff" stroke-width="1"/>
+                        </svg>
+                    `;
+                } else {
+                    // Globo Perla XV
+                    wrap.innerHTML = `
+                        <svg width="${64 * sc}" height="${145 * sc}" viewBox="0 0 80 165" fill="none">
+                            <defs>
+                                <radialGradient id="${gid}" cx="32%" cy="28%" r="70%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="55%" stop-color="#fff0f7"/>
+                                    <stop offset="100%" stop-color="#f49ac6"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M40 76 Q 35 108 44 136 T 38 162" stroke="rgba(255,255,255,0.6)" stroke-width="1.1" fill="none"/>
+                            <circle cx="40" cy="40" r="31" fill="url(#${gid})" stroke="#ffffff" stroke-width="1.2"/>
+                            <text x="40" y="47" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-style="italic" font-size="22" fill="#591a3f">XV</text>
+                        </svg>
+                    `;
+                }
+
+                container.appendChild(wrap);
+                setTimeout(() => wrap.remove(), 17000);
+            }
+
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => spawnBalloon(i % 2 === 0), i * 1500);
+            }
+            setInterval(() => spawnBalloon(), 2800);
+        }
+        initDreamBalloons();
+
+        // --------------------------------------------------
+        // 8. REVELADO SUAVE AL HACER SCROLL (INTERSECTION OBSERVER)
+        // --------------------------------------------------
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+
+        // --------------------------------------------------
+        // 9. ENVÍO DE CONFIRMACIÓN (PREPARADO PARA GOOGLE SHEETS)
+        // --------------------------------------------------
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('rsvp-submit-btn');
+            btn.textContent = 'Enviando...';
+            btn.disabled = true;
+
+            const fd = new FormData(this);
+            if (fd.get('Asistencia') === 'No podré asistir') {
+                fd.set('Boletos', '0 boletos');
+            }
+
+            const onComplete = () => {
+                document.getElementById('rsvp-form').classList.add('hidden');
+                document.getElementById('rsvp-success').classList.remove('hidden');
+                makeAWishShower();
+                showToast('¡Confirmación registrada! 🌙');
+            };
+
+            if (SCRIPT_URL && SCRIPT_URL.startsWith('http')) {
+                const params = new URLSearchParams();
+                for (const pair of fd.entries()) {
+                    params.append(pair[0], pair[1]);
+                }
+                fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: params,
+                    mode: 'no-cors'
+                }).then(onComplete).catch(() => {
+                    btn.textContent = 'Reintentar Confirmación';
+                    btn.disabled = false;
+                    showToast('Error de conexión, intenta de nuevo');
+                });
+            } else {
+                setTimeout(onComplete, 650);
+            }
+        });
+    </script>
+</body>
+</html>
