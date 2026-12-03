@@ -277,6 +277,12 @@
         <span class="hidden sm:inline">Pedir un Deseo</span>
     </button>
 
+    <!-- Botón Flotante para regresar al Creador cuando pruebas un pase en vivo -->
+    <button id="back-to-creator-btn" type="button" onclick="returnToCreatorMode()"
+        class="hidden fixed top-4 left-4 z-[10001] px-4 py-2 rounded-full bg-velvet-900/95 hover:bg-velvet-800 text-white border border-rosecloud-300 shadow-xl text-xs font-bold tracking-wider uppercase backdrop-blur-md transition-transform active:scale-95">
+        ← Volver al Creador
+    </button>
+
     <!-- Botón Flotante de Música -->
     <button id="music-btn" type="button" onclick="toggleMusic()" aria-label="Controlar música"
         class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-white via-rosecloud-200 to-rosecloud-400 text-velvet-950 border-2 border-white shadow-[0_8px_28px_rgba(244,154,198,0.65)] flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95">
@@ -483,13 +489,20 @@
                         </div>
 
                         <!-- Enlace generado listo para copiar o abrir -->
-                        <div id="gen-result-box" class="hidden p-3.5 rounded-xl bg-white border border-rosecloud-300 text-xs text-velvet-900 space-y-2">
+                        <div id="gen-result-box" class="hidden p-3.5 rounded-xl bg-white border border-rosecloud-300 text-xs text-velvet-900 space-y-2.5">
                             <p class="font-bold text-rosecloud-600 uppercase tracking-wider text-[10px]">Enlace listo para compartir:</p>
-                            <p id="gen-result-url" class="font-mono break-all text-velvet-950 select-all"></p>
-                            <a id="gen-preview-link" href="#" target="_blank" rel="noopener noreferrer"
-                                class="inline-block text-xs font-bold text-velvet-800 underline hover:text-rosecloud-600">
-                                👁️ Abrir enlace para ver cómo lo recibirá tu invitado →
-                            </a>
+                            <p id="gen-result-url" class="font-mono break-all text-velvet-950 select-all bg-rosecloud-50 p-2 rounded-lg border border-rosecloud-200"></p>
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <button type="button" onclick="previewCurrentPassLive()"
+                                    class="px-3.5 py-2 rounded-full bg-rosecloud-200 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold transition-colors">
+                                    👁️ Ver y abrir invitación creada aquí
+                                </button>
+                                <a id="gen-preview-link" href="#" target="_blank" rel="noopener noreferrer"
+                                    onclick="return handleExternalPreviewClick(event)"
+                                    class="inline-block text-xs font-bold text-velvet-800 underline hover:text-rosecloud-600">
+                                    Abrir en pestaña nueva ↗
+                                </a>
+                            </div>
                         </div>
 
                         <!-- Registro local de pases creados para llevar el conteo -->
@@ -980,6 +993,202 @@
         const SCRIPT_URL = "";
 
         // --------------------------------------------------
+        // 1. NOTIFICACIÓN TOAST Y COPIADO SEGURO (SIN USAR ALERT)
+        // --------------------------------------------------
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-notification');
+            const txt = document.getElementById('toast-text');
+            if (!box || !txt) return;
+
+            txt.textContent = msg;
+            box.classList.remove('opacity-0', '-translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        function copyTextSafe(value, successMessage) {
+            try {
+                const area = document.createElement('textarea');
+                area.value = value;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                document.body.removeChild(area);
+                showToast(successMessage || 'Copiado al portapapeles ✨');
+            } catch (err) {
+                showToast('Mantén presionado el texto para copiarlo');
+            }
+        }
+
+        // --------------------------------------------------
+        // 2. APERTURA DEL TELÓN DE NUBES Y MÚSICA (ailin.mp3 DESDE SEG 1)
+        // --------------------------------------------------
+        const audio = document.getElementById('bg-music');
+        const musicPausedIcon = document.getElementById('music-icon-paused');
+        const musicBars = document.getElementById('music-bars');
+        let audioStarted = false;
+
+        function seekToSecondOne() {
+            if (!audio) return;
+            try {
+                if (audio.readyState >= 1) {
+                    audio.currentTime = 1;
+                } else {
+                    audio.addEventListener('loadedmetadata', () => {
+                        try { audio.currentTime = 1; } catch (err) {}
+                    }, { once: true });
+                }
+            } catch (e) {}
+        }
+
+        if (audio) {
+            audio.addEventListener('ended', () => {
+                try {
+                    audio.currentTime = 1;
+                    audio.play().catch(() => {});
+                } catch (e) {}
+            });
+        }
+
+        function updateMusicButtonUI(playing) {
+            if (!musicPausedIcon || !musicBars) return;
+            if (playing) {
+                musicPausedIcon.classList.add('hidden');
+                musicBars.classList.remove('hidden');
+                musicBars.classList.add('flex');
+            } else {
+                musicPausedIcon.classList.remove('hidden');
+                musicBars.classList.add('hidden');
+                musicBars.classList.remove('flex');
+            }
+        }
+
+        function openDreamInvitation() {
+            const intro = document.getElementById('dream-intro');
+            const curtainTop = document.getElementById('cloud-curtain-top');
+            const curtainBottom = document.getElementById('cloud-curtain-bottom');
+            const centerUI = document.getElementById('locket-center-ui');
+
+            // Desbloquea el scroll de inmediato al primer toque
+            if (intro) {
+                intro.classList.add('pointer-events-none');
+            }
+            if (centerUI) {
+                centerUI.classList.add('scale-125', 'opacity-0');
+            }
+            if (curtainTop && curtainBottom) {
+                curtainTop.classList.add('-translate-y-full');
+                curtainBottom.classList.add('translate-y-full');
+            }
+            if (intro) {
+                setTimeout(() => {
+                    if (intro.classList.contains('pointer-events-none')) {
+                        intro.style.display = 'none';
+                    }
+                }, 1050);
+            }
+
+            playDreamAudio();
+            if (typeof makeAWishShower === 'function') {
+                makeAWishShower();
+            }
+        }
+
+        function playDreamAudio() {
+            if (!audio || audioStarted) return;
+            try {
+                seekToSecondOne();
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        if (audio.currentTime < 0.8) {
+                            try { audio.currentTime = 1; } catch (err) {}
+                        }
+                        audioStarted = true;
+                        updateMusicButtonUI(true);
+                    }).catch(() => {
+                        updateMusicButtonUI(false);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleMusic() {
+            if (!audio) return;
+            try {
+                if (audio.paused) {
+                    if (!audioStarted) seekToSecondOne();
+                    audio.play().then(() => {
+                        if (!audioStarted && audio.currentTime < 0.8) {
+                            try { audio.currentTime = 1; } catch (err) {}
+                        }
+                        audioStarted = true;
+                        updateMusicButtonUI(true);
+                    }).catch(() => {
+                        showToast('Sube tu archivo ailin.mp3 a la misma carpeta');
+                    });
+                } else {
+                    audio.pause();
+                    updateMusicButtonUI(false);
+                }
+            } catch (e) {}
+        }
+
+        // --------------------------------------------------
+        // 3. APLICAR DATOS DE INVITADO Y BOLETOS A LA INVITACIÓN
+        // --------------------------------------------------
+        function applyGuestPassToPage(guestName, rawTickets) {
+            const cleanGuest = guestName ? guestName.trim() : '';
+            document.getElementById('envelope-guest-name').textContent = cleanGuest || 'Apreciable Invitado';
+            document.getElementById('ticket-guest-name').textContent = cleanGuest || 'Invitado Especial';
+            document.getElementById('rsvp-name').value = cleanGuest;
+
+            const pill = document.getElementById('envelope-tickets-pill');
+            const pillText = document.getElementById('envelope-tickets-text');
+            const ticketLabel = document.getElementById('ticket-count-label');
+            const selectTickets = document.getElementById('rsvp-tickets');
+            const hiddenAssigned = document.getElementById('rsvp-assigned-hidden');
+
+            const count = parseInt(rawTickets, 10);
+            if (!isNaN(count) && count > 0) {
+                const txt = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
+                pill.classList.remove('hidden');
+                pillText.textContent = txt;
+                ticketLabel.textContent = txt;
+                hiddenAssigned.value = String(count);
+
+                selectTickets.innerHTML = '';
+                for (let i = count; i >= 1; i--) {
+                    const opt = document.createElement('option');
+                    opt.value = i === 1 ? '1 boleto' : `${i} boletos`;
+                    opt.textContent = i === count
+                        ? (i === 1 ? '1 boleto (Asignado)' : `${i} boletos (Todos los asignados)`)
+                        : (i === 1 ? 'Solo 1 boleto' : `${i} boletos`);
+                    selectTickets.appendChild(opt);
+                }
+            } else {
+                pill.classList.add('hidden');
+                ticketLabel.textContent = 'Pase Personal';
+                hiddenAssigned.value = 'Sin especificar';
+                selectTickets.innerHTML = `
+                    <option value="1 boleto">1 boleto</option>
+                    <option value="2 boletos" selected>2 boletos</option>
+                    <option value="3 boletos">3 boletos</option>
+                    <option value="4 boletos">4 boletos</option>
+                `;
+            }
+        }
+
+        // --------------------------------------------------
         // 4. LECTURA DE INVITADO Y BOLETOS + CREADOR DE PASES PARA ANFITRIONES
         // --------------------------------------------------
         const PASSES_STORAGE_KEY = 'ailin_xv_ensueno_pases_v1';
@@ -990,6 +1199,8 @@
             const boletosRaw = params.get('boletos') || params.get('pases');
             const isHostCreator = params.get('crear') === '1' || params.get('admin') === '1';
 
+            applyGuestPassToPage(invitado, boletosRaw);
+
             // Si entran con el link de anfitriones (?crear=1 o ?admin=1), abre directo el creador arriba sin telón
             if (isHostCreator) {
                 const genPanel = document.getElementById('admin-link-generator');
@@ -998,45 +1209,6 @@
                 if (intro) intro.style.display = 'none';
                 updatePassPreview();
                 renderPassesHistory();
-            }
-
-            if (invitado && invitado.trim() !== '') {
-                const clean = invitado.trim();
-                document.getElementById('envelope-guest-name').textContent = clean;
-                document.getElementById('ticket-guest-name').textContent = clean;
-                document.getElementById('rsvp-name').value = clean;
-            }
-
-            const selectTickets = document.getElementById('rsvp-tickets');
-            const hiddenAssigned = document.getElementById('rsvp-assigned-hidden');
-
-            if (boletosRaw) {
-                const count = parseInt(boletosRaw, 10);
-                if (!isNaN(count) && count > 0) {
-                    const txt = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
-                    document.getElementById('envelope-tickets-pill').classList.remove('hidden');
-                    document.getElementById('envelope-tickets-text').textContent = txt;
-                    document.getElementById('ticket-count-label').textContent = txt;
-                    hiddenAssigned.value = String(count);
-
-                    // Limita las opciones de confirmación exactamente a los boletos asignados por la familia
-                    selectTickets.innerHTML = '';
-                    for (let i = count; i >= 1; i--) {
-                        const opt = document.createElement('option');
-                        opt.value = i === 1 ? '1 boleto' : `${i} boletos`;
-                        opt.textContent = i === count
-                            ? (i === 1 ? '1 boleto (Asignado)' : `${i} boletos (Todos los asignados)`)
-                            : (i === 1 ? 'Solo 1 boleto' : `${i} boletos`);
-                        selectTickets.appendChild(opt);
-                    }
-                }
-            } else {
-                selectTickets.innerHTML = `
-                    <option value="1 boleto">1 boleto</option>
-                    <option value="2 boletos" selected>2 boletos</option>
-                    <option value="3 boletos">3 boletos</option>
-                    <option value="4 boletos">4 boletos</option>
-                `;
             }
 
             const attSelect = document.getElementById('rsvp-attendance');
@@ -1078,14 +1250,78 @@
         }
 
         function buildGuestUrl(guest, tickets) {
-            const cleanUrl = new URL(window.location.href);
-            cleanUrl.search = '';
-            cleanUrl.hash = '';
-            if (guest) {
-                cleanUrl.searchParams.set('invitado', guest);
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'http:' || proto === 'https:' || proto === 'file:') {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.search = '';
+                    cleanUrl.hash = '';
+                    if (guest) {
+                        cleanUrl.searchParams.set('invitado', guest);
+                    }
+                    cleanUrl.searchParams.set('boletos', String(tickets));
+                    return cleanUrl.toString();
+                }
+            } catch (e) {}
+            const query = new URLSearchParams();
+            if (guest) query.set('invitado', guest);
+            query.set('boletos', String(tickets));
+            return `?${query.toString()}`;
+        }
+
+        // Permite ver y probar el telón de la invitación creada sin bloqueos del navegador
+        function launchLivePassSimulation(guest, tickets) {
+            applyGuestPassToPage(guest, tickets);
+
+            const genPanel = document.getElementById('admin-link-generator');
+            const backBtn = document.getElementById('back-to-creator-btn');
+            const intro = document.getElementById('dream-intro');
+            const curtainTop = document.getElementById('cloud-curtain-top');
+            const curtainBottom = document.getElementById('cloud-curtain-bottom');
+            const centerUI = document.getElementById('locket-center-ui');
+
+            if (genPanel) genPanel.classList.add('hidden');
+            if (backBtn) backBtn.classList.remove('hidden');
+
+            if (intro) {
+                intro.style.display = 'flex';
+                intro.classList.remove('pointer-events-none');
             }
-            cleanUrl.searchParams.set('boletos', String(tickets));
-            return cleanUrl.toString();
+            if (centerUI) {
+                centerUI.classList.remove('scale-125', 'opacity-0');
+            }
+            if (curtainTop && curtainBottom) {
+                curtainTop.classList.remove('-translate-y-full');
+                curtainBottom.classList.remove('translate-y-full');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function previewCurrentPassLive() {
+            const guest = document.getElementById('gen-guest').value.trim();
+            const tickets = getCleanTicketCount();
+            launchLivePassSimulation(guest, tickets);
+        }
+
+        function handleExternalPreviewClick(e) {
+            const proto = window.location.protocol;
+            if (proto !== 'http:' && proto !== 'https:' && proto !== 'file:') {
+                e.preventDefault();
+                previewCurrentPassLive();
+                return false;
+            }
+            return true;
+        }
+
+        function returnToCreatorMode() {
+            const genPanel = document.getElementById('admin-link-generator');
+            const backBtn = document.getElementById('back-to-creator-btn');
+            const intro = document.getElementById('dream-intro');
+
+            if (intro) intro.style.display = 'none';
+            if (backBtn) backBtn.classList.add('hidden');
+            if (genPanel) genPanel.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function savePassToHistory(guest, tickets, link) {
@@ -1160,6 +1396,10 @@
                             <span class="inline-block text-[11px] font-semibold text-rosecloud-600">${badge}</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="launchLivePassSimulation(decodeURIComponent('${encodedName}'), ${item.tickets})"
+                                class="px-2.5 py-1.5 rounded-lg bg-velvet-900 text-white text-[11px] font-bold">
+                                Ver
+                            </button>
                             <button type="button" onclick="resendHistoryWhatsApp('${encodedName}', ${item.tickets}, '${encodedLink}')"
                                 class="px-2.5 py-1.5 rounded-lg bg-[#1f8b4c] text-white text-[11px] font-bold">
                                 WhatsApp
