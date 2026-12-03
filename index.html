@@ -392,6 +392,125 @@
          ========================================== -->
     <main class="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 pb-24">
 
+        <!-- ==========================================
+             PANEL EXCLUSIVO PARA LOS ANFITRIONES (?crear=1 o ?admin=1)
+             Invisible para los invitados normales
+             ========================================== -->
+        <section id="admin-link-generator" class="hidden pt-8 pb-6">
+            <div class="pearl-couture-card border-2 border-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/80 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-velvet-900 text-rosecloud-200 text-[11px] font-bold uppercase tracking-wider">
+                            <span>🌙</span> Panel Exclusivo Anfitriones
+                        </span>
+                        <span class="text-[11px] text-rosecloud-600 font-semibold">
+                            Tus invitados no ven este panel
+                        </span>
+                    </div>
+
+                    <h2 class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold mb-1">
+                        Creador de Pases y Boletos — Ailin XV
+                    </h2>
+                    <p class="text-xs sm:text-sm text-velvet-800/90 mb-6 leading-relaxed">
+                        Escribe el nombre del invitado o familia (opcional), elige cuántos boletos deseas asignarle y envíaselo directo por WhatsApp o copia su link.
+                    </p>
+
+                    <div class="space-y-5 text-left">
+                        <!-- Paso 1: Nombre -->
+                        <div>
+                            <label for="gen-guest" class="block text-xs uppercase tracking-widest text-velvet-900 font-bold mb-1.5">
+                                1. Nombre del Invitado o Familia <span class="text-rosecloud-600 font-normal normal-case">(Opcional)</span>
+                            </label>
+                            <input type="text" id="gen-guest" placeholder="Ej. Familia Escobedo / Tía Laura (o déjalo vacío)"
+                                oninput="updatePassPreview()"
+                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 text-sm sm:text-base focus:outline-none focus:border-velvet-800 transition-colors">
+                        </div>
+
+                        <!-- Paso 2: Cantidad libre de boletos -->
+                        <div>
+                            <label for="gen-tickets" class="block text-xs uppercase tracking-widest text-velvet-900 font-bold mb-2">
+                                2. Número de Boletos a Asignar
+                            </label>
+
+                            <!-- Botones rápidos + Contador libre -->
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <button type="button" onclick="setQuickTickets(1)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">1</button>
+                                <button type="button" onclick="setQuickTickets(2)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">2</button>
+                                <button type="button" onclick="setQuickTickets(3)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">3</button>
+                                <button type="button" onclick="setQuickTickets(4)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">4</button>
+                                <button type="button" onclick="setQuickTickets(5)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">5</button>
+                                <button type="button" onclick="setQuickTickets(6)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">6</button>
+                                <button type="button" onclick="setQuickTickets(8)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">8</button>
+                                <button type="button" onclick="setQuickTickets(10)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300 transition-colors">10</button>
+                            </div>
+
+                            <div class="flex items-center gap-3 max-w-xs">
+                                <button type="button" onclick="stepTickets(-1)" aria-label="Restar boleto"
+                                    class="w-12 h-12 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-bold text-xl flex items-center justify-center hover:bg-rosecloud-100 active:scale-95 transition-all">
+                                    −
+                                </button>
+                                <input type="number" id="gen-tickets" min="1" max="99" value="2" oninput="updatePassPreview()"
+                                    class="w-24 text-center px-3 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-serif font-bold text-2xl focus:outline-none focus:border-velvet-800">
+                                <button type="button" onclick="stepTickets(1)" aria-label="Sumar boleto"
+                                    class="w-12 h-12 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-bold text-xl flex items-center justify-center hover:bg-rosecloud-100 active:scale-95 transition-all">
+                                    +
+                                </button>
+                                <span class="text-xs text-velvet-700 font-medium">boletos</span>
+                            </div>
+                        </div>
+
+                        <!-- Vista previa en vivo de cómo le saldrá al invitado -->
+                        <div class="rounded-2xl bg-gradient-to-r from-velvet-950 via-velvet-900 to-velvet-950 text-white p-4 border border-rosecloud-300/60 text-center shadow-md">
+                            <p class="text-[10px] uppercase tracking-[0.26em] text-rosecloud-300 mb-0.5">Vista Previa del Pase</p>
+                            <p id="preview-pass-guest" class="font-serif text-xl font-bold text-white">Invitado Especial</p>
+                            <p id="preview-pass-tickets" class="inline-block mt-1 px-3 py-0.5 rounded-full bg-rosecloud-200 text-velvet-950 text-xs font-bold tracking-wider uppercase">
+                                ★ 2 Boletos Asignados
+                            </p>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <button type="button" onclick="sharePassWhatsApp()"
+                                class="w-full py-3.5 px-5 rounded-full bg-[#1f8b4c] hover:bg-[#19733e] text-white font-bold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                                <span>📲</span> Enviar por WhatsApp
+                            </button>
+                            <button type="button" onclick="generateGuestLink()"
+                                class="w-full py-3.5 px-5 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-bold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95 pearl-sheen">
+                                <span>📋</span> Copiar Enlace
+                            </button>
+                        </div>
+
+                        <!-- Enlace generado listo para copiar o abrir -->
+                        <div id="gen-result-box" class="hidden p-3.5 rounded-xl bg-white border border-rosecloud-300 text-xs text-velvet-900 space-y-2">
+                            <p class="font-bold text-rosecloud-600 uppercase tracking-wider text-[10px]">Enlace listo para compartir:</p>
+                            <p id="gen-result-url" class="font-mono break-all text-velvet-950 select-all"></p>
+                            <a id="gen-preview-link" href="#" target="_blank" rel="noopener noreferrer"
+                                class="inline-block text-xs font-bold text-velvet-800 underline hover:text-rosecloud-600">
+                                👁️ Abrir enlace para ver cómo lo recibirá tu invitado →
+                            </a>
+                        </div>
+
+                        <!-- Registro local de pases creados para llevar el conteo -->
+                        <div class="pt-4 border-t border-rosecloud-300/80">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h4 class="font-serif text-lg font-bold text-velvet-950">Tus Pases Generados</h4>
+                                    <p class="text-[11px] text-velvet-700">Se guardan en este dispositivo para ayudarte con tu cuenta</p>
+                                </div>
+                                <div class="px-3.5 py-1.5 rounded-full bg-rosecloud-200/90 text-velvet-950 text-xs font-bold">
+                                    Total: <span id="history-total-tickets">0</span> boletos
+                                </div>
+                            </div>
+
+                            <div id="passes-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- MÓVIL DE ESTRELLAS DE PLATA COLGANDO DEL CIELO -->
         <div class="flex justify-between items-start max-w-md mx-auto px-6 pointer-events-none select-none">
             <div class="flex flex-col items-center origin-top animate-sway-slow">
@@ -628,7 +747,7 @@
                         </div>
 
                         <h3 class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold">
-                            Jardín de los Laureles
+                            Jardines Los Laureles
                         </h3>
                         <p class="font-serif text-xl text-rosecloud-600 font-bold tracking-widest my-2">
                             7:30 P.M.
@@ -773,7 +892,7 @@
                     </div>
                     <span class="text-rosecloud-500 text-xl">★</span>
                 </div>
-                <p class="text-[11px] text-velvet-700/75 mt-2">Sábado 19 de Diciembre de 2026 • Jardín de los Laureles</p>
+                <p class="text-[11px] text-velvet-700/75 mt-2">Sábado 19 de Diciembre de 2026 • Jardines Los Laureles</p>
             </div>
 
             <!-- FORMULARIO DE CONFIRMACIÓN -->
@@ -843,37 +962,6 @@
             </div>
         </section>
 
-        <!-- 8. GENERADOR DE PASES OCULTO PARA ORGANIZADOR (?admin=1) -->
-        <section id="admin-link-generator" class="hidden py-8">
-            <div class="pearl-couture-card border-2 border-dashed border-rosecloud-500 rounded-3xl p-6 sm:p-8">
-                <span class="inline-block px-3 py-1 rounded-full bg-velvet-900 text-rosecloud-200 text-[11px] font-bold uppercase tracking-wider mb-3">
-                    Modo Organizador Activo
-                </span>
-                <h3 class="font-serif text-2xl text-velvet-950 font-bold mb-1">Generador de Pases Personalizados</h3>
-                <p class="text-xs text-velvet-700 mb-5">
-                    Ingresa el nombre del invitado o familia y el número de boletos para obtener su link personalizado.
-                </p>
-
-                <div class="space-y-4 text-left">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-velvet-800 font-bold mb-1">Invitado / Familia</label>
-                        <input type="text" id="gen-guest" placeholder="Ej. Familia Durán"
-                            class="w-full px-4 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-velvet-800 font-bold mb-1">Boletos Asignados</label>
-                        <input type="number" id="gen-tickets" min="1" max="20" value="2"
-                            class="w-full px-4 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 text-sm">
-                    </div>
-                    <button type="button" onclick="generateGuestLink()"
-                        class="w-full py-3.5 rounded-full bg-velvet-900 text-white font-bold text-xs uppercase tracking-widest hover:bg-velvet-800 transition-colors">
-                        Generar y Copiar Enlace
-                    </button>
-                    <div id="gen-result-box" class="hidden p-3 rounded-xl bg-rosecloud-100 border border-rosecloud-300 text-xs text-velvet-900 break-all"></div>
-                </div>
-            </div>
-        </section>
-
         <!-- CIERRE -->
         <footer class="pt-10 pb-8 text-center">
             <p class="font-script text-6xl sm:text-7xl text-white drop-shadow mb-2">Con cariño, Ailin</p>
@@ -892,162 +980,27 @@
         const SCRIPT_URL = "";
 
         // --------------------------------------------------
-        // 1. TOAST ELEGANTE (SIN USAR ALERT)
+        // 4. LECTURA DE INVITADO Y BOLETOS + CREADOR DE PASES PARA ANFITRIONES
         // --------------------------------------------------
-        let toastTimeout = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast-notification');
-            const text = document.getElementById('toast-text');
-            if (!toast || !text) return;
+        const PASSES_STORAGE_KEY = 'ailin_xv_ensueno_pases_v1';
 
-            text.textContent = msg;
-            toast.classList.remove('opacity-0', '-translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', '-translate-y-4');
-            }, 2600);
-        }
-
-        // --------------------------------------------------
-        // 2. COPIADO DE CUENTA Y CLABE COMPATIBLE CON IFRAME/MÓVIL
-        // --------------------------------------------------
-        function copyTextSafe(value, successMsg) {
-            try {
-                const area = document.createElement('textarea');
-                area.value = value;
-                area.setAttribute('readonly', '');
-                area.style.position = 'fixed';
-                area.style.opacity = '0';
-                document.body.appendChild(area);
-                area.select();
-                document.execCommand('copy');
-                document.body.removeChild(area);
-                showToast(successMsg);
-            } catch (err) {
-                showToast('Mantén presionado el número para copiarlo');
-            }
-        }
-
-        // --------------------------------------------------
-        // 3. APERTURA DE TELÓN DE NUBES Y MÚSICA DESDE EL SEGUNDO 1
-        // --------------------------------------------------
-        const audio = document.getElementById('bg-music');
-        const musicPausedIcon = document.getElementById('music-icon-paused');
-        const musicBars = document.getElementById('music-bars');
-        let audioInitialized = false;
-
-        function setAudioAtOne() {
-            if (!audio) return;
-            try {
-                if (audio.readyState >= 1) {
-                    audio.currentTime = 1;
-                } else {
-                    audio.addEventListener('loadedmetadata', () => {
-                        try { audio.currentTime = 1; } catch (e) {}
-                    }, { once: true });
-                }
-            } catch (e) {}
-        }
-
-        if (audio) {
-            audio.addEventListener('ended', () => {
-                try {
-                    audio.currentTime = 1;
-                    audio.play().catch(() => {});
-                } catch (e) {}
-            });
-        }
-
-        function refreshMusicButton(playing) {
-            if (playing) {
-                musicPausedIcon.classList.add('hidden');
-                musicBars.classList.remove('hidden');
-                musicBars.classList.add('flex');
-            } else {
-                musicPausedIcon.classList.remove('hidden');
-                musicBars.classList.add('hidden');
-                musicBars.classList.remove('flex');
-            }
-        }
-
-        function openDreamInvitation() {
-            const intro = document.getElementById('dream-intro');
-            const curtainTop = document.getElementById('cloud-curtain-top');
-            const curtainBottom = document.getElementById('cloud-curtain-bottom');
-            const centerUI = document.getElementById('locket-center-ui');
-
-            // Liberar el scroll al instante (0ms) para fluidez total en celulares
-            if (intro) intro.classList.add('pointer-events-none');
-            if (centerUI) centerUI.classList.add('scale-110', 'opacity-0');
-            if (curtainTop) curtainTop.classList.add('-translate-y-full');
-            if (curtainBottom) curtainBottom.classList.add('translate-y-full');
-
-            if (intro) {
-                setTimeout(() => { intro.style.display = 'none'; }, 1050);
-            }
-
-            startDreamAudio();
-            makeAWishShower();
-        }
-
-        function startDreamAudio() {
-            if (!audio || audioInitialized) return;
-            try {
-                setAudioAtOne();
-                const p = audio.play();
-                if (p !== undefined) {
-                    p.then(() => {
-                        if (audio.currentTime < 0.8) {
-                            try { audio.currentTime = 1; } catch (e) {}
-                        }
-                        audioInitialized = true;
-                        refreshMusicButton(true);
-                    }).catch(() => {
-                        refreshMusicButton(false);
-                    });
-                }
-            } catch (e) {}
-        }
-
-        function toggleMusic() {
-            if (!audio) return;
-            try {
-                if (audio.paused) {
-                    if (!audioInitialized) setAudioAtOne();
-                    audio.play().then(() => {
-                        if (!audioInitialized && audio.currentTime < 0.8) {
-                            try { audio.currentTime = 1; } catch (e) {}
-                        }
-                        audioInitialized = true;
-                        refreshMusicButton(true);
-                    }).catch(() => {
-                        showToast('Coloca el archivo ailin.mp3 en tu carpeta');
-                    });
-                } else {
-                    audio.pause();
-                    refreshMusicButton(false);
-                }
-            } catch (e) {}
-        }
-
-        // --------------------------------------------------
-        // 4. LECTURA DE INVITADO Y BOLETOS ASIGNADOS POR URL
-        // --------------------------------------------------
         document.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
             const invitado = params.get('invitado');
             const boletosRaw = params.get('boletos') || params.get('pases');
-            const isAdmin = params.get('admin') === '1';
+            const isHostCreator = params.get('crear') === '1' || params.get('admin') === '1';
 
-            if (isAdmin) {
+            // Si entran con el link de anfitriones (?crear=1 o ?admin=1), abre directo el creador arriba sin telón
+            if (isHostCreator) {
                 const genPanel = document.getElementById('admin-link-generator');
+                const intro = document.getElementById('dream-intro');
                 if (genPanel) genPanel.classList.remove('hidden');
+                if (intro) intro.style.display = 'none';
+                updatePassPreview();
+                renderPassesHistory();
             }
 
-            if (invitado) {
+            if (invitado && invitado.trim() !== '') {
                 const clean = invitado.trim();
                 document.getElementById('envelope-guest-name').textContent = clean;
                 document.getElementById('ticket-guest-name').textContent = clean;
@@ -1060,12 +1013,13 @@
             if (boletosRaw) {
                 const count = parseInt(boletosRaw, 10);
                 if (!isNaN(count) && count > 0) {
-                    const txt = count === 1 ? '1 Boleto Válido' : `${count} Boletos Válidos`;
+                    const txt = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
                     document.getElementById('envelope-tickets-pill').classList.remove('hidden');
                     document.getElementById('envelope-tickets-text').textContent = txt;
                     document.getElementById('ticket-count-label').textContent = txt;
                     hiddenAssigned.value = String(count);
 
+                    // Limita las opciones de confirmación exactamente a los boletos asignados por la familia
                     selectTickets.innerHTML = '';
                     for (let i = count; i >= 1; i--) {
                         const opt = document.createElement('option');
@@ -1096,19 +1050,176 @@
             });
         });
 
-        function generateGuestLink() {
-            const guest = document.getElementById('gen-guest').value.trim();
-            const tickets = document.getElementById('gen-tickets').value.trim() || '2';
-            if (!guest) {
-                showToast('Ingresa el nombre del invitado');
+        function getCleanTicketCount() {
+            const raw = parseInt(document.getElementById('gen-tickets').value, 10);
+            return (!isNaN(raw) && raw > 0) ? raw : 1;
+        }
+
+        function setQuickTickets(num) {
+            document.getElementById('gen-tickets').value = num;
+            updatePassPreview();
+        }
+
+        function stepTickets(delta) {
+            const next = Math.max(1, getCleanTicketCount() + delta);
+            document.getElementById('gen-tickets').value = next;
+            updatePassPreview();
+        }
+
+        function updatePassPreview() {
+            const guestInput = document.getElementById('gen-guest');
+            if (!guestInput) return;
+            const guest = guestInput.value.trim();
+            const count = getCleanTicketCount();
+
+            document.getElementById('preview-pass-guest').textContent = guest || 'Invitado Especial';
+            document.getElementById('preview-pass-tickets').textContent =
+                count === 1 ? '★ 1 Boleto Asignado' : `★ ${count} Boletos Asignados`;
+        }
+
+        function buildGuestUrl(guest, tickets) {
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.search = '';
+            cleanUrl.hash = '';
+            if (guest) {
+                cleanUrl.searchParams.set('invitado', guest);
+            }
+            cleanUrl.searchParams.set('boletos', String(tickets));
+            return cleanUrl.toString();
+        }
+
+        function savePassToHistory(guest, tickets, link) {
+            try {
+                const list = JSON.parse(localStorage.getItem(PASSES_STORAGE_KEY) || '[]');
+                const label = guest || 'Pase sin nombre';
+                const existingIdx = guest
+                    ? list.findIndex(item => item.guest.toLowerCase() === guest.toLowerCase())
+                    : -1;
+
+                const entry = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                    guest: label,
+                    hasCustomName: Boolean(guest),
+                    tickets: Number(tickets),
+                    link
+                };
+
+                if (existingIdx >= 0) {
+                    list[existingIdx] = entry;
+                } else {
+                    list.unshift(entry);
+                }
+                localStorage.setItem(PASSES_STORAGE_KEY, JSON.stringify(list));
+                renderPassesHistory();
+            } catch (e) {}
+        }
+
+        function deletePassFromHistory(id) {
+            try {
+                const list = JSON.parse(localStorage.getItem(PASSES_STORAGE_KEY) || '[]')
+                    .filter(item => item.id !== id);
+                localStorage.setItem(PASSES_STORAGE_KEY, JSON.stringify(list));
+                renderPassesHistory();
+                showToast('Pase eliminado de tu lista');
+            } catch (e) {}
+        }
+
+        function escapeSafeText(str) {
+            return String(str).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function renderPassesHistory() {
+            const container = document.getElementById('passes-history-list');
+            const totalEl = document.getElementById('history-total-tickets');
+            if (!container || !totalEl) return;
+
+            let list = [];
+            try {
+                list = JSON.parse(localStorage.getItem(PASSES_STORAGE_KEY) || '[]');
+            } catch (e) {}
+
+            const totalTickets = list.reduce((acc, item) => acc + (Number(item.tickets) || 0), 0);
+            totalEl.textContent = String(totalTickets);
+
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-velvet-700/70 italic py-2 text-center">Aún no has creado ningún pase personalizado.</p>`;
                 return;
             }
-            const base = window.location.origin + window.location.pathname;
-            const link = `${base}?invitado=${encodeURIComponent(guest)}&boletos=${encodeURIComponent(tickets)}`;
+
+            container.innerHTML = list.map(item => {
+                const badge = item.tickets === 1 ? '1 boleto' : `${item.tickets} boletos`;
+                const safeGuest = escapeSafeText(item.guest);
+                const encodedLink = encodeURIComponent(item.link);
+                const encodedName = encodeURIComponent(item.hasCustomName ? item.guest : '');
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-rosecloud-200 shadow-sm">
+                        <div class="min-w-0">
+                            <p class="font-serif font-bold text-sm text-velvet-950 truncate">${safeGuest}</p>
+                            <span class="inline-block text-[11px] font-semibold text-rosecloud-600">${badge}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="resendHistoryWhatsApp('${encodedName}', ${item.tickets}, '${encodedLink}')"
+                                class="px-2.5 py-1.5 rounded-lg bg-[#1f8b4c] text-white text-[11px] font-bold">
+                                WhatsApp
+                            </button>
+                            <button type="button" onclick="copyTextSafe(decodeURIComponent('${encodedLink}'), 'Enlace copiado ✨')"
+                                class="px-2.5 py-1.5 rounded-lg bg-rosecloud-200 text-velvet-950 text-[11px] font-bold">
+                                Copiar
+                            </button>
+                            <button type="button" onclick="deletePassFromHistory('${item.id}')" aria-label="Eliminar"
+                                class="w-7 h-7 rounded-lg bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-900 text-xs font-bold">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showGeneratedLinkBox(link) {
             const box = document.getElementById('gen-result-box');
-            box.textContent = link;
+            const urlText = document.getElementById('gen-result-url');
+            const previewAnchor = document.getElementById('gen-preview-link');
+            urlText.textContent = link;
+            previewAnchor.href = link;
             box.classList.remove('hidden');
-            copyTextSafe(link, '¡Enlace de invitado copiado! ✨');
+        }
+
+        function generateGuestLink() {
+            const guest = document.getElementById('gen-guest').value.trim();
+            const tickets = getCleanTicketCount();
+            const link = buildGuestUrl(guest, tickets);
+
+            showGeneratedLinkBox(link);
+            savePassToHistory(guest, tickets, link);
+            copyTextSafe(link, '¡Enlace personalizado copiado! ✨');
+        }
+
+        function buildWhatsAppMessage(guest, tickets, link) {
+            const greeting = guest ? `¡Hola *${guest}*!` : `¡Hola!`;
+            const ticketLabel = tickets === 1 ? `1 boleto reservado` : `${tickets} boletos reservados`;
+            return `🌙✨ ${greeting} Con mucha ilusión te compartimos la invitación digital a los XV Años de *Ailin* (${ticketLabel}):\n\n${link}`;
+        }
+
+        function sharePassWhatsApp() {
+            const guest = document.getElementById('gen-guest').value.trim();
+            const tickets = getCleanTicketCount();
+            const link = buildGuestUrl(guest, tickets);
+
+            showGeneratedLinkBox(link);
+            savePassToHistory(guest, tickets, link);
+
+            const msg = buildWhatsAppMessage(guest, tickets, link);
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function resendHistoryWhatsApp(encodedGuest, tickets, encodedLink) {
+            const guest = decodeURIComponent(encodedGuest);
+            const link = decodeURIComponent(encodedLink);
+            const msg = buildWhatsAppMessage(guest, tickets, link);
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         // --------------------------------------------------
