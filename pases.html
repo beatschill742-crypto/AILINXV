@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pase Oficial QR - Mis XV Años Ailin</title>
+
+    <!-- Etiquetas Open Graph para miniatura en WhatsApp -->
+    <meta property="og:title" content="🎫 Pase Oficial QR - Mis XV Años Ailin ✨">
+    <meta property="og:description" content="Pase de acceso digital para la recepción en Jardines Los Laureles • 19 de Diciembre de 2026.">
+    <meta property="og:image" content="https://placehold.co/1200x630/4a1535/fce7f3.png?text=%E2%9C%A6+Pase+Oficial+QR+%E2%80%A2+Ailin+XV+%E2%9C%A6">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fuentes: Inter, Cormorant Garamond y Alex Brush -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Generador y Lector de Códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        script: ['Alex Brush', 'cursive'],
+                    },
+                    colors: {
+                        velvet: {
+                            950: '#240919',
+                            900: '#3b1029',
+                            800: '#591a3f',
+                            700: '#7a2658',
+                        },
+                        rosecloud: {
+                            50: '#fff8fb',
+                            100: '#fff0f7',
+                            200: '#fce2ef',
+                            300: '#f9c6df',
+                            400: '#f49ac6',
+                            500: '#e86aa7',
+                            600: '#cf4286',
+                        },
+                        moon: {
+                            100: '#ffffff',
+                            200: '#f8fafc',
+                            300: '#e2e8f0',
+                        }
+                    },
+                    keyframes: {
+                        floatMoon: {
+                            '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+                            '50%': { transform: 'translate3d(0, -8px, 0)' },
+                        },
+                        revealPop: {
+                            '0%': { opacity: '0', transform: 'scale(0.92) translateY(18px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'float-moon': 'floatMoon 4.6s ease-in-out infinite',
+                        'reveal-pop': 'revealPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Nubes algodón de azúcar en movimiento continuo (GPU Accelerated) */
+        @keyframes driftCloudsLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes driftCloudsRight {
+            0% { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        .cloud-ribbon-right {
+            display: flex;
+            width: 200vw;
+            will-change: transform;
+            animation: driftCloudsRight 62s linear infinite;
+        }
+        .cloud-ribbon-left {
+            display: flex;
+            width: 200vw;
+            will-change: transform;
+            animation: driftCloudsLeft 46s linear infinite;
+        }
+
+        /* Tarjeta perlada estilo Alta Costura de la Invitación */
+        .pearl-couture-card {
+            background: linear-gradient(180deg, rgba(255, 250, 253, 0.97) 0%, rgba(253, 236, 245, 0.95) 100%);
+            box-shadow: 0 22px 50px rgba(36, 9, 25, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+        }
+
+        /* Destello nacarado en botones */
+        .pearl-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .pearl-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: translateX(-160%) skewX(-20deg);
+            animation: sweepLight 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes sweepLight {
+            0% { transform: translateX(-160%) skewX(-20deg); }
+            40%, 100% { transform: translateX(350%) skewX(-20deg); }
+        }
+    </style>
+</head>
+<body class="bg-velvet-950 text-velvet-900 font-sans antialiased min-h-screen overflow-x-hidden selection:bg-rosecloud-400 selection:text-velvet-950">
+
+    <!-- ==========================================
+         FONDO DE ENSUEÑO IDÉNTICO A LA INVITACIÓN (CIELO + NUBES + ESTRELLAS)
+         ========================================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(180deg,_#2d0b20_0%,_#591a3f_38%,_#96386e_74%,_#d978ae_100%)]"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_50%_15%,_rgba(255,240,248,0.28)_0%,_rgba(244,154,198,0.16)_38%,_transparent_72%)]"></div>
+
+    <!-- Nubes Rosadas y Plateadas Moviéndose -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none z-[1] overflow-hidden">
+        <svg width="0" height="0" class="absolute">
+            <defs>
+                <radialGradient id="cottonPink" cx="50%" cy="40%" r="55%">
+                    <stop offset="0%" stop-color="#fff0f7" stop-opacity="0.55"/>
+                    <stop offset="50%" stop-color="#f9c6df" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#591a3f" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="silverCloud" cx="50%" cy="38%" r="52%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+                    <stop offset="55%" stop-color="#fce2ef" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#591a3f" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="fluffyCloudBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+                    <stop offset="45%" stop-color="#f9c6df" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#7a2658" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <div class="absolute top-2 left-0 opacity-90 cloud-ribbon-right">
+            <svg class="w-screen h-56 shrink-0" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <ellipse cx="220" cy="115" rx="250" ry="90" fill="url(#cottonPink)"/>
+                <ellipse cx="360" cy="130" rx="210" ry="75" fill="url(#silverCloud)"/>
+                <path d="M30 195 Q105 115 210 145 Q290 75 400 130 Q485 100 560 190 Z" fill="url(#fluffyCloudBody)"/>
+                <ellipse cx="870" cy="110" rx="280" ry="95" fill="url(#cottonPink)"/>
+                <path d="M640 190 Q730 105 840 135 Q935 70 1045 125 Q1130 105 1190 190 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+            <svg class="w-screen h-56 shrink-0" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                <ellipse cx="220" cy="115" rx="250" ry="90" fill="url(#cottonPink)"/>
+                <ellipse cx="360" cy="130" rx="210" ry="75" fill="url(#silverCloud)"/>
+                <path d="M30 195 Q105 115 210 145 Q290 75 400 130 Q485 100 560 190 Z" fill="url(#fluffyCloudBody)"/>
+                <ellipse cx="870" cy="110" rx="280" ry="95" fill="url(#cottonPink)"/>
+                <path d="M640 190 Q730 105 840 135 Q935 70 1045 125 Q1130 105 1190 190 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+        </div>
+
+        <div class="absolute -bottom-6 left-0 opacity-95 cloud-ribbon-left">
+            <svg class="w-screen h-56 shrink-0" viewBox="0 0 1200 280" preserveAspectRatio="none">
+                <ellipse cx="210" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <ellipse cx="620" cy="160" rx="350" ry="110" fill="url(#silverCloud)"/>
+                <ellipse cx="1010" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <path d="M0 265 Q110 165 230 190 Q350 115 485 180 Q610 105 745 175 Q880 120 1005 185 Q1115 145 1200 245 L1200 280 L0 280 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+            <svg class="w-screen h-56 shrink-0" viewBox="0 0 1200 280" preserveAspectRatio="none">
+                <ellipse cx="210" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <ellipse cx="620" cy="160" rx="350" ry="110" fill="url(#silverCloud)"/>
+                <ellipse cx="1010" cy="175" rx="290" ry="95" fill="url(#cottonPink)"/>
+                <path d="M0 265 Q110 165 230 190 Q350 115 485 180 Q610 105 745 175 Q880 120 1005 185 Q1115 145 1200 245 L1200 280 L0 280 Z" fill="url(#fluffyCloudBody)"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Estrellas de Plata y Constelaciones en Canvas -->
+    <canvas id="stars-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
+
+    <!-- Notificación Flotante (Sin usar alert) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="bg-white/95 border-2 border-rosecloud-400 text-velvet-950 px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 text-sm font-semibold backdrop-blur-md">
+            <span class="text-rosecloud-600">🌙</span>
+            <span id="toast-msg">Listo</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+         ========================================== -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-8 pb-20">
+
+        <!-- Cabecera Lunar de Ailin XV -->
+        <header class="text-center mb-6">
+            <div class="w-24 h-24 mx-auto animate-float-moon">
+                <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                    <defs>
+                        <linearGradient id="moonTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="60%" stop-color="#e2e8f0"/>
+                            <stop offset="100%" stop-color="#f9c6df"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M74 14 A 44 44 0 1 0 98 86 A 34 34 0 1 1 74 14 Z" fill="url(#moonTopGrad)" stroke="#ffffff" stroke-width="1.2"/>
+                    <text x="64" y="72" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-style="italic" font-size="38" fill="#ffffff">15</text>
+                    <path d="M22 96 Q36 82 54 90 Q68 78 84 88 Q98 82 104 96 Z" fill="#fce2ef" opacity="0.92"/>
+                </svg>
+            </div>
+            <p class="font-serif italic text-sm tracking-[0.28em] text-rosecloud-100">Mis Quince Años</p>
+            <h1 class="font-script text-6xl sm:text-7xl text-white drop-shadow-[0_4px_20px_rgba(36,9,25,0.65)] leading-none py-1">
+                Ailin
+            </h1>
+        </header>
+
+        <!-- ==========================================
+             VISTA A: REVELACIÓN DEL PASE QR OFICIAL (CON EL DISEÑO DE LA INVITACIÓN)
+             Se muestra automáticamente al escanear un QR o abrir un pase con ?invitado=...
+             ========================================== -->
+        <section id="qr-reveal-view" class="hidden animate-reveal-pop">
+            
+            <!-- Botón superior si vienen desde el Creador o Escáner -->
+            <div id="back-to-studio-wrap" class="hidden mb-4 text-center">
+                <button type="button" onclick="switchToHostStudio()"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-velvet-900/90 hover:bg-velvet-800 text-rosecloud-100 border border-rosecloud-300/60 text-xs font-bold tracking-wider uppercase shadow-lg">
+                    ← Volver al Creador / Escáner de Pases
+                </button>
+            </div>
+
+            <!-- BOLETO DE GALA REVELADO -->
+            <div class="pearl-couture-card rounded-3xl p-6 sm:p-10 border-2 border-white relative overflow-hidden text-center">
+                <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/80 pointer-events-none"></div>
+
+                <!-- Muescas laterales estilo boleto de gala -->
+                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-velvet-800 border-r-2 border-white"></div>
+                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-velvet-800 border-l-2 border-white"></div>
+
+                <div class="relative z-10">
+                    <!-- Insignia de Verificación -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold tracking-[0.2em] uppercase shadow-md mb-4">
+                        <span>✓</span>
+                        <span>Pase Oficial Verificado</span>
+                    </div>
+
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-rosecloud-600 font-bold">
+                        Invitación Personalizada A Nombre De
+                    </p>
+                    <h2 id="rev-guest-name" class="font-serif text-3xl sm:text-4xl text-velvet-950 font-bold mt-1 mb-5">
+                        Familia Invitada
+                    </h2>
+
+                    <!-- Recuadro Destacado de Boletos Válidos -->
+                    <div class="max-w-xs mx-auto rounded-2xl bg-gradient-to-r from-velvet-950 via-velvet-800 to-velvet-950 text-white py-4 px-6 border border-rosecloud-300 shadow-lg mb-6">
+                        <span class="block text-[10px] uppercase tracking-[0.28em] text-rosecloud-200 mb-1">Acceso Autorizado Por</span>
+                        <div class="flex items-center justify-center gap-2.5">
+                            <span class="text-rosecloud-300 text-xl">★</span>
+                            <span id="rev-tickets-count" class="font-serif text-3xl sm:text-4xl font-bold text-white">2 Boletos</span>
+                            <span class="text-rosecloud-300 text-xl">★</span>
+                        </div>
+                    </div>
+
+                    <!-- Código QR Escaneable y Folio -->
+                    <div class="inline-flex flex-col items-center">
+                        <div class="relative p-3.5 bg-white rounded-2xl border-2 border-rosecloud-300 shadow-md">
+                            <span class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-velvet-900 rounded-tl-md"></span>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-velvet-900 rounded-tr-md"></span>
+                            <span class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-velvet-900 rounded-bl-md"></span>
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-velvet-900 rounded-br-md"></span>
+                            <div id="rev-qr-box" class="w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center"></div>
+                        </div>
+
+                        <p id="rev-folio" class="mt-3 font-mono text-xs font-bold tracking-[0.25em] text-velvet-900 bg-rosecloud-200/90 px-4 py-1 rounded-full">
+                            FOLIO: AIL-0000
+                        </p>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-rosecloud-300 my-6"></div>
+
+                    <!-- Resumen Elegante con el Diseño de la Invitación -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-lg mx-auto mb-6">
+                        <div class="bg-white/85 rounded-2xl p-4 border border-rosecloud-200">
+                            <p class="text-[10px] uppercase tracking-widest text-rosecloud-600 font-bold">✦ Ceremonia • 6:00 P.M.</p>
+                            <p class="font-serif text-base font-bold text-velvet-950 mt-0.5">Parroquia del Sagrado Corazón de Jesús</p>
+                            <p class="text-[11px] text-velvet-700 mt-0.5">Lomas Verdes 3ra Secc, Naucalpan</p>
+                        </div>
+                        <div class="bg-white/85 rounded-2xl p-4 border border-rosecloud-200">
+                            <p class="text-[10px] uppercase tracking-widest text-rosecloud-600 font-bold">🌙 Recepción • 7:30 P.M.</p>
+                            <p class="font-serif text-base font-bold text-velvet-950 mt-0.5">Jardines Los Laureles</p>
+                            <p class="text-[11px] text-velvet-700 mt-0.5">Sábado 19 de Diciembre de 2026</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-velvet-800 mb-6">
+                        <strong>Dress Code: Formal</strong> • <span class="italic text-rosecloud-600">Color rosa y brillos plateados reservados para la quinceañera.</span>
+                    </p>
+
+                    <!-- Botones para Ir a la Invitación Completa o Guardar Imagen -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <a id="rev-open-full-inv" href="index.html"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-serif font-bold text-xs tracking-[0.2em] uppercase shadow-lg flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5 active:scale-95 pearl-sheen">
+                            <span>✨</span> Ver Invitación Musical Completa
+                        </a>
+                        <button type="button" onclick="downloadCurrentPassPNG()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-rosecloud-200 hover:bg-rosecloud-300 text-velvet-950 font-serif font-bold text-xs tracking-[0.18em] uppercase border border-rosecloud-400 flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span>🎫</span> Guardar Pase en Imagen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VISTA B: ESTUDIO DE ANFITRIONES (CREAR PASES + ESCANEAR Y REVELAR QR)
+             Se muestra cuando los papás de Ailin abren pase.html directamente
+             ========================================== -->
+        <section id="host-studio-view" class="hidden">
+            
+            <!-- Selector de Pestañas: Crear Pases vs Escanear QR -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-velvet-950/80 border border-rosecloud-300/40 backdrop-blur-md mb-6 max-w-md mx-auto">
+                <button type="button" id="tab-btn-create" onclick="selectStudioTab('create')"
+                    class="py-2.5 px-4 rounded-full bg-white text-velvet-950 font-serif font-bold text-xs sm:text-sm tracking-wider uppercase shadow transition-all">
+                    ✨ Crear Pases
+                </button>
+                <button type="button" id="tab-btn-scan" onclick="selectStudioTab('scan')"
+                    class="py-2.5 px-4 rounded-full text-rosecloud-100 hover:text-white font-serif font-bold text-xs sm:text-sm tracking-wider uppercase transition-all">
+                    📷 Escanear QR
+                </button>
+            </div>
+
+            <!-- SUB-PESTAÑA 1: CREADOR DE PASES PERSONALIZADOS -->
+            <div id="studio-panel-create" class="pearl-couture-card rounded-3xl p-6 sm:p-8 border-2 border-white relative overflow-hidden">
+                <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/80 pointer-events-none"></div>
+
+                <div class="relative z-10 text-left space-y-5">
+                    <div class="text-center sm:text-left">
+                        <span class="inline-block px-3 py-1 rounded-full bg-velvet-900 text-rosecloud-200 text-[10px] font-bold uppercase tracking-widest mb-2">
+                            Panel Exclusivo Anfitriones
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-velvet-950">
+                            Generador de Invitaciones y QR
+                        </h2>
+                        <p class="text-xs sm:text-sm text-velvet-800/90 mt-1">
+                            Asigna el nombre del invitado y sus boletos. Podrás enviarle su invitación completa o abrir su pase con QR en otra pestaña.
+                        </p>
+                    </div>
+
+                    <!-- Nombre del Invitado -->
+                    <div>
+                        <label for="host-guest-input" class="block text-xs uppercase tracking-widest text-velvet-900 font-bold mb-1.5">
+                            1. Nombre del Invitado o Familia
+                        </label>
+                        <input type="text" id="host-guest-input" placeholder="Ej. Familia Hernández / Tíos Durán"
+                            oninput="refreshLiveCreatorPreview()"
+                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 text-sm sm:text-base focus:outline-none focus:border-velvet-800">
+                    </div>
+
+                    <!-- Selector de Boletos -->
+                    <div>
+                        <label for="host-tickets-input" class="block text-xs uppercase tracking-widest text-velvet-900 font-bold mb-2">
+                            2. Boletos Asignados
+                        </label>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <button type="button" onclick="setHostTickets(1)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">1</button>
+                            <button type="button" onclick="setHostTickets(2)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">2</button>
+                            <button type="button" onclick="setHostTickets(3)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">3</button>
+                            <button type="button" onclick="setHostTickets(4)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">4</button>
+                            <button type="button" onclick="setHostTickets(5)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">5</button>
+                            <button type="button" onclick="setHostTickets(6)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">6</button>
+                            <button type="button" onclick="setHostTickets(8)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">8</button>
+                            <button type="button" onclick="setHostTickets(10)" class="px-3.5 py-1.5 rounded-full bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-950 text-xs font-bold border border-rosecloud-300">10</button>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="deltaHostTickets(-1)" class="w-12 h-12 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-bold text-xl hover:bg-rosecloud-100">−</button>
+                            <input type="number" id="host-tickets-input" min="1" max="99" value="2" oninput="refreshLiveCreatorPreview()"
+                                class="w-24 text-center px-3 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-serif font-bold text-2xl focus:outline-none focus:border-velvet-800">
+                            <button type="button" onclick="deltaHostTickets(1)" class="w-12 h-12 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-bold text-xl hover:bg-rosecloud-100">+</button>
+                            <span class="text-xs font-semibold text-velvet-800 uppercase tracking-wider">Boletos</span>
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa Instantánea del QR -->
+                    <div class="rounded-2xl bg-gradient-to-r from-velvet-950 via-velvet-900 to-velvet-950 text-white p-4 sm:p-5 border border-rosecloud-300/60 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <p class="text-[10px] uppercase tracking-[0.26em] text-rosecloud-300">Vista Previa de QR</p>
+                            <p id="live-guest-label" class="font-serif text-xl font-bold text-white mt-0.5">Escribe el nombre arriba</p>
+                            <p id="live-tickets-label" class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-rosecloud-200 text-velvet-950 text-xs font-bold uppercase tracking-wider">
+                                ★ 2 Boletos Asignados
+                            </p>
+                            <p id="live-folio-label" class="text-[10px] font-mono tracking-widest text-rosecloud-200/85 mt-1.5">
+                                FOLIO: AIL-0000
+                            </p>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl border-2 border-rosecloud-300 shrink-0">
+                            <div id="live-qr-preview" class="w-24 h-24 flex items-center justify-center"></div>
+                        </div>
+                    </div>
+
+                    <!-- Botones Principales -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="sendCreatedInvitationWhatsApp()"
+                            class="w-full py-3.5 px-5 rounded-full bg-[#1f8b4c] hover:bg-[#19733e] text-white font-bold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span>📲</span> Enviar por WhatsApp
+                        </button>
+                        <button type="button" onclick="copyCreatedInvitationLink()"
+                            class="w-full py-3.5 px-5 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-bold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95 pearl-sheen">
+                            <span>📋</span> Copiar Link Invitación
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="revealPassPreviewCard()"
+                            class="w-full py-3 px-4 rounded-full bg-rosecloud-200 hover:bg-rosecloud-300 text-velvet-950 font-bold text-xs uppercase tracking-wider border border-rosecloud-400 flex items-center justify-center gap-2">
+                            <span>👁️</span> Revelar Pase QR Aquí
+                        </button>
+                        <a id="open-inv-tab-btn" href="index.html" target="_blank" rel="noopener noreferrer"
+                            onclick="return handleOpenInvTab(event)"
+                            class="w-full py-3 px-4 rounded-full bg-white hover:bg-rosecloud-50 text-velvet-950 font-bold text-xs uppercase tracking-wider border border-rosecloud-300 flex items-center justify-center gap-2 text-center">
+                            <span>↗</span> Abrir Invitación Completa
+                        </a>
+                    </div>
+
+                    <!-- Lista e Historial de Boletos Asignados -->
+                    <div class="pt-4 border-t border-rosecloud-300/80">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-velvet-950">Lista de Pases Creados</h3>
+                                <p class="text-[11px] text-velvet-700">Control automático de boletos entregados</p>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-rosecloud-200 text-velvet-950 text-xs font-bold">
+                                Total: <span id="studio-total-count">0</span> boletos
+                            </span>
+                        </div>
+                        <div id="studio-history-container" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 2: ESCÁNER DE CÁMARA PARA REVELAR QR EN LA RECEPCIÓN -->
+            <div id="studio-panel-scan" class="hidden pearl-couture-card rounded-3xl p-6 sm:p-8 border-2 border-white relative overflow-hidden text-center">
+                <div class="absolute inset-2.5 rounded-2xl border border-rosecloud-300/80 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-velvet-900 text-rosecloud-200 text-[10px] font-bold uppercase tracking-widest mb-2">
+                        Recepción • Jardines Los Laureles
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-velvet-950 mb-2">
+                        Lector y Verificador de QR
+                    </h2>
+                    <p class="text-xs sm:text-sm text-velvet-800/90 max-w-md mx-auto mb-5">
+                        Apunta la cámara al código QR del invitado para revelar automáticamente su pase oficial y la cantidad de boletos autorizados.
+                    </p>
+
+                    <!-- Visor de Cámara -->
+                    <div id="scanner-video-wrap" class="hidden relative max-w-xs mx-auto mb-5 rounded-2xl overflow-hidden border-4 border-velvet-900 shadow-xl bg-black aspect-square">
+                        <video id="qr-video" class="w-full h-full object-cover" playsinline muted></video>
+                        <div class="absolute inset-8 border-2 border-rosecloud-300/90 rounded-2xl pointer-events-none shadow-[0_0_0_9999px_rgba(36,9,25,0.38)]"></div>
+                    </div>
+                    <canvas id="qr-scan-canvas" class="hidden"></canvas>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" id="btn-start-cam" onclick="startCameraScanner()"
+                            class="px-7 py-3.5 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-serif font-bold text-xs tracking-[0.2em] uppercase shadow-lg pearl-sheen">
+                            📷 Activar Cámara Escáner
+                        </button>
+                        <button type="button" id="btn-stop-cam" onclick="stopCameraScanner()"
+                            class="hidden px-6 py-3.5 rounded-full bg-rosecloud-200 text-velvet-950 font-serif font-bold text-xs tracking-[0.2em] uppercase border border-rosecloud-400">
+                            Detener Cámara
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         LÓGICA DE REVELACIÓN QR, CREADOR Y ESCÁNER
+         ========================================== -->
+    <script>
+        const STORAGE_KEY = 'ailin_xv_ensueno_pases_v1';
+        let activePassData = {
+            guest: 'Invitado Especial',
+            tickets: 2,
+            ticketsLabel: '2 Boletos Asignados',
+            folio: 'AIL-1912',
+            passRevealUrl: '',
+            fullInvitationUrl: ''
+        };
+
+        // 1. Notificación Toast segura (sin alert)
+        let toastTimer = null;
+        function notify(text) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            if (!box || !msg) return;
+            msg.textContent = text;
+            box.classList.remove('opacity-0', '-translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        function copySafe(str, okMsg) {
+            try {
+                const el = document.createElement('textarea');
+                el.value = str;
+                el.setAttribute('readonly', '');
+                el.style.position = 'fixed';
+                el.style.opacity = '0';
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                notify(okMsg || 'Copiado al portapapeles ✨');
+            } catch (e) {
+                notify('Mantén presionado el enlace para copiarlo');
+            }
+        }
+
+        // 2. Folio determinista idéntico al de index.html
+        function computePassFolio(guestName, ticketsCount) {
+            const seed = `${(guestName || 'Invitado').toLowerCase().trim()}|${ticketsCount || 1}`;
+            let hash = 2166136261;
+            for (let i = 0; i < seed.length; i++) {
+                hash ^= seed.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const code = Math.abs(hash % 9000) + 1000;
+            return `AIL-${code}`;
+        }
+
+        // Construye las URLs hermanas hacia index.html (Invitación) y pase.html (Revelación QR)
+        function buildInvitationUrl(guest, tickets) {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'http:' || proto === 'https:') {
+                    const u = new URL('./', window.location.href);
+                    u.searchParams.set('invitado', guest);
+                    u.searchParams.set('boletos', String(tickets));
+                    return u.toString();
+                }
+                if (proto === 'file:') {
+                    const u = new URL('index.html', window.location.href);
+                    u.searchParams.set('invitado', guest);
+                    u.searchParams.set('boletos', String(tickets));
+                    return u.toString();
+                }
+            } catch (e) {}
+            return `index.html?invitado=${encodeURIComponent(guest)}&boletos=${encodeURIComponent(tickets)}`;
+        }
+
+        function buildRevealQrUrl(guest, tickets, folio) {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'http:' || proto === 'https:' || proto === 'file:') {
+                    const u = new URL(window.location.href);
+                    u.search = '';
+                    u.hash = '';
+                    u.searchParams.set('invitado', guest);
+                    u.searchParams.set('boletos', String(tickets));
+                    u.searchParams.set('folio', folio);
+                    return u.toString();
+                }
+            } catch (e) {}
+            return [
+                'PASE OFICIAL - XV AILIN',
+                `Invitado: ${guest}`,
+                `Boletos: ${tickets}`,
+                'Salon: Jardines Los Laureles',
+                `Folio: ${folio}`
+            ].join('\n');
+        }
+
+        function createQrObj(payload) {
+            if (typeof qrcode === 'undefined') return null;
+            try {
+                const level = payload.length > 115 ? 'L' : 'M';
+                const qr = qrcode(0, level);
+                const utf8 = unescape(encodeURIComponent(payload));
+                qr.addData(utf8);
+                qr.make();
+                return qr;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function drawQrSvg(boxEl, payload) {
+            if (!boxEl) return;
+            const qr = createQrObj(payload);
+            if (!qr) {
+                boxEl.innerHTML = `<span class="text-[11px] text-velvet-800 px-2 text-center">QR listo</span>`;
+                return;
+            }
+            const n = qr.getModuleCount();
+            const pad = 2;
+            const total = n + pad * 2;
+            let d = '';
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (qr.isDark(r, c)) d += `M${c + pad},${r + pad}h1v1h-1z`;
+                }
+            }
+            boxEl.innerHTML = `
+                <svg viewBox="0 0 ${total} ${total}" class="w-full h-full block" shape-rendering="crispEdges">
+                    <rect width="${total}" height="${total}" fill="#ffffff"/>
+                    <path d="${d}" fill="#240919"/>
+                </svg>
+            `;
+        }
+
+        // 3. Mostrar la tarjeta de Revelación QR con el diseño de Ailin XV
+        function showPassRevealCard(guest, rawTickets, customFolio, fromStudio) {
+            stopCameraScanner();
+            const cleanGuest = (guest || 'Invitado Especial').trim();
+            const count = Math.max(1, parseInt(rawTickets, 10) || 1);
+            const ticketsLabel = count === 1 ? '1 Boleto Válido' : `${count} Boletos Válidos`;
+            const folio = customFolio || computePassFolio(cleanGuest, count);
+            const invUrl = buildInvitationUrl(cleanGuest, count);
+            const qrPayload = buildRevealQrUrl(cleanGuest, count, folio);
+
+            activePassData = {
+                guest: cleanGuest,
+                tickets: count,
+                ticketsLabel,
+                folio,
+                passRevealUrl: qrPayload,
+                fullInvitationUrl: invUrl
+            };
+
+            document.getElementById('rev-guest-name').textContent = cleanGuest;
+            document.getElementById('rev-tickets-count').textContent = ticketsLabel;
+            document.getElementById('rev-folio').textContent = `FOLIO: ${folio}`;
+            document.getElementById('rev-open-full-inv').href = invUrl;
+            drawQrSvg(document.getElementById('rev-qr-box'), qrPayload);
+
+            document.getElementById('host-studio-view').classList.add('hidden');
+            document.getElementById('qr-reveal-view').classList.remove('hidden');
+
+            const backWrap = document.getElementById('back-to-studio-wrap');
+            if (fromStudio) {
+                backWrap.classList.remove('hidden');
+            } else {
+                backWrap.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchToHostStudio() {
+            document.getElementById('qr-reveal-view').classList.add('hidden');
+            document.getElementById('host-studio-view').classList.remove('hidden');
+            refreshLiveCreatorPreview();
+            renderStudioHistory();
+        }
+
+        function selectStudioTab(tab) {
+            const btnCreate = document.getElementById('tab-btn-create');
+            const btnScan = document.getElementById('tab-btn-scan');
+            const panelCreate = document.getElementById('studio-panel-create');
+            const panelScan = document.getElementById('studio-panel-scan');
+
+            if (tab === 'scan') {
+                panelCreate.classList.add('hidden');
+                panelScan.classList.remove('hidden');
+                btnScan.className = 'py-2.5 px-4 rounded-full bg-white text-velvet-950 font-serif font-bold text-xs sm:text-sm tracking-wider uppercase shadow transition-all';
+                btnCreate.className = 'py-2.5 px-4 rounded-full text-rosecloud-100 hover:text-white font-serif font-bold text-xs sm:text-sm tracking-wider uppercase transition-all';
+            } else {
+                stopCameraScanner();
+                panelScan.classList.add('hidden');
+                panelCreate.classList.remove('hidden');
+                btnCreate.className = 'py-2.5 px-4 rounded-full bg-white text-velvet-950 font-serif font-bold text-xs sm:text-sm tracking-wider uppercase shadow transition-all';
+                btnScan.className = 'py-2.5 px-4 rounded-full text-rosecloud-100 hover:text-white font-serif font-bold text-xs sm:text-sm tracking-wider uppercase transition-all';
+            }
+        }
+
+        // 4. Lógica del Creador de Pases
+        function getHostTickets() {
+            const val = parseInt(document.getElementById('host-tickets-input').value, 10);
+            return (!isNaN(val) && val > 0) ? val : 1;
+        }
+
+        function setHostTickets(n) {
+            document.getElementById('host-tickets-input').value = n;
+            refreshLiveCreatorPreview();
+        }
+
+        function deltaHostTickets(d) {
+            document.getElementById('host-tickets-input').value = Math.max(1, getHostTickets() + d);
+            refreshLiveCreatorPreview();
+        }
+
+        function refreshLiveCreatorPreview() {
+            const guestRaw = document.getElementById('host-guest-input').value.trim();
+            const display = guestRaw || 'Nombre del Invitado';
+            const count = getHostTickets();
+            const label = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
+            const folio = computePassFolio(display, count);
+
+            document.getElementById('live-guest-label').textContent = display;
+            document.getElementById('live-tickets-label').textContent = `★ ${label}`;
+            document.getElementById('live-folio-label').textContent = `FOLIO: ${folio}`;
+
+            const qrPayload = buildRevealQrUrl(display, count, folio);
+            drawQrSvg(document.getElementById('live-qr-preview'), qrPayload);
+
+            const openBtn = document.getElementById('open-inv-tab-btn');
+            if (openBtn) {
+                openBtn.href = guestRaw ? buildInvitationUrl(guestRaw, count) : 'index.html';
+            }
+        }
+
+        function requireHostGuest() {
+            const input = document.getElementById('host-guest-input');
+            const val = input.value.trim();
+            if (!val) {
+                notify('Escribe el nombre del invitado primero ✨');
+                input.focus();
+                return null;
+            }
+            return val;
+        }
+
+        function storePassRecord(guest, tickets, link) {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                const idx = list.findIndex(x => (x.guest || '').toLowerCase() === guest.toLowerCase());
+                const item = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                    guest,
+                    hasCustomName: true,
+                    tickets: Number(tickets),
+                    link
+                };
+                if (idx >= 0) list[idx] = item;
+                else list.unshift(item);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderStudioHistory();
+            } catch (e) {}
+        }
+
+        function removePassRecord(id) {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(x => x.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderStudioHistory();
+                notify('Pase eliminado');
+            } catch (e) {}
+        }
+
+        function copyCreatedInvitationLink() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const link = buildInvitationUrl(guest, tickets);
+            storePassRecord(guest, tickets, link);
+            copySafe(link, '¡Enlace de invitación con QR copiado! ✨');
+        }
+
+        function sendCreatedInvitationWhatsApp() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const link = buildInvitationUrl(guest, tickets);
+            storePassRecord(guest, tickets, link);
+            const tLabel = tickets === 1 ? '1 boleto con QR reservado' : `${tickets} boletos con QR reservados`;
+            const msg = `🌙✨ ¡Hola *${guest}*! Con mucha ilusión te compartimos tu invitación digital y pase con código QR a los XV Años de *Ailin* (${tLabel}):\n\n${link}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function revealPassPreviewCard() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const link = buildInvitationUrl(guest, tickets);
+            storePassRecord(guest, tickets, link);
+            showPassRevealCard(guest, tickets, null, true);
+        }
+
+        function handleOpenInvTab(e) {
+            const proto = window.location.protocol;
+            if (proto !== 'http:' && proto !== 'https:' && proto !== 'file:') {
+                e.preventDefault();
+                revealPassPreviewCard();
+                return false;
+            }
+            return true;
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function renderStudioHistory() {
+            const box = document.getElementById('studio-history-container');
+            const totalSpan = document.getElementById('studio-total-count');
+            if (!box || !totalSpan) return;
+
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+
+            const sum = list.reduce((a, b) => a + (Number(b.tickets) || 0), 0);
+            totalSpan.textContent = String(sum);
+
+            if (!list.length) {
+                box.innerHTML = `<p class="text-xs italic text-velvet-700/75 text-center py-3">Aún no hay pases registrados.</p>`;
+                return;
+            }
+
+            box.innerHTML = list.map(item => {
+                const encName = encodeURIComponent(item.guest);
+                const encLink = encodeURIComponent(item.link);
+                const badge = item.tickets === 1 ? '1 boleto' : `${item.tickets} boletos`;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-rosecloud-200 shadow-sm">
+                        <div class="min-w-0">
+                            <p class="font-serif font-bold text-sm text-velvet-950 truncate">${escapeHtml(item.guest)}</p>
+                            <span class="text-[11px] font-semibold text-rosecloud-600">${badge}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="showPassRevealCard(decodeURIComponent('${encName}'), ${item.tickets}, null, true)"
+                                class="px-2.5 py-1.5 rounded-lg bg-velvet-900 text-white text-[11px] font-bold">
+                                QR
+                            </button>
+                            <button type="button" onclick="copySafe(decodeURIComponent('${encLink}'), 'Link copiado ✨')"
+                                class="px-2.5 py-1.5 rounded-lg bg-rosecloud-200 text-velvet-950 text-[11px] font-bold">
+                                Copiar
+                            </button>
+                            <button type="button" onclick="removePassRecord('${item.id}')"
+                                class="w-7 h-7 rounded-lg bg-rosecloud-100 hover:bg-rosecloud-300 text-velvet-900 text-xs font-bold">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 5. Descargar Boleto PNG en Alta Resolución
+        function downloadCurrentPassPNG() {
+            try {
+                const cnv = document.createElement('canvas');
+                cnv.width = 900;
+                cnv.height = 1280;
+                const c = cnv.getContext('2d');
+
+                const bg = c.createLinearGradient(0, 0, 0, cnv.height);
+                bg.addColorStop(0, '#2d0b20');
+                bg.addColorStop(0.55, '#591a3f');
+                bg.addColorStop(1, '#96386e');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, cnv.width, cnv.height);
+
+                c.fillStyle = '#fff8fb';
+                c.strokeStyle = '#f49ac6';
+                c.lineWidth = 6;
+                const rx = 70, ry = 80, rw = 760, rh = 1120, rad = 42;
+                c.beginPath();
+                c.moveTo(rx + rad, ry);
+                c.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
+                c.arcTo(rx + rw, ry + rh, rx, ry + rh, rad);
+                c.arcTo(rx, ry + rh, rx, ry, rad);
+                c.arcTo(rx, ry, rx + rw, ry, rad);
+                c.closePath();
+                c.fill();
+                c.stroke();
+
+                c.textAlign = 'center';
+                c.fillStyle = '#cf4286';
+                c.font = 'bold 24px Inter, sans-serif';
+                c.fillText('✦ PASE OFICIAL VERIFICADO • XV AÑOS ✦', 450, 165);
+
+                c.fillStyle = '#3b1029';
+                c.font = 'italic 110px "Cormorant Garamond", Georgia, serif';
+                c.fillText('Ailin', 450, 275);
+
+                c.fillStyle = '#7a2658';
+                c.font = 'bold 20px Inter, sans-serif';
+                c.fillText('INVITADO / FAMILIA:', 450, 365);
+
+                c.fillStyle = '#240919';
+                c.font = 'bold 44px "Cormorant Garamond", Georgia, serif';
+                const safeName = activePassData.guest.length > 30
+                    ? activePassData.guest.slice(0, 29) + '…'
+                    : activePassData.guest;
+                c.fillText(safeName, 450, 425);
+
+                c.fillStyle = '#3b1029';
+                c.fillRect(240, 465, 420, 64);
+                c.fillStyle = '#fce2ef';
+                c.font = 'bold 26px Inter, sans-serif';
+                c.fillText(`★ ${activePassData.ticketsLabel.toUpperCase()} ★`, 450, 506);
+
+                const qr = createQrObj(activePassData.passRevealUrl);
+                if (qr) {
+                    const count = qr.getModuleCount();
+                    const cell = Math.floor(360 / count);
+                    const size = cell * count;
+                    const sx = Math.floor((cnv.width - size) / 2);
+                    const sy = 575;
+
+                    c.fillStyle = '#ffffff';
+                    c.strokeStyle = '#f49ac6';
+                    c.lineWidth = 4;
+                    c.fillRect(sx - 22, sy - 22, size + 44, size + 44);
+                    c.strokeRect(sx - 22, sy - 22, size + 44, size + 44);
+
+                    c.fillStyle = '#240919';
+                    for (let r = 0; r < count; r++) {
+                        for (let col = 0; col < count; col++) {
+                            if (qr.isDark(r, col)) {
+                                c.fillRect(sx + col * cell, sy + r * cell, cell, cell);
+                            }
+                        }
+                    }
+                }
+
+                c.fillStyle = '#cf4286';
+                c.font = 'bold 26px monospace';
+                c.fillText(`FOLIO: ${activePassData.folio}`, 450, 1045);
+
+                c.fillStyle = '#3b1029';
+                c.font = 'bold 25px Inter, sans-serif';
+                c.fillText('Sábado 19 de Diciembre de 2026 • 7:30 P.M.', 450, 1105);
+                c.fillStyle = '#591a3f';
+                c.font = '24px Inter, sans-serif';
+                c.fillText('Jardines Los Laureles • Naucalpan de Juárez', 450, 1148);
+
+                const a = document.createElement('a');
+                a.download = `Pase_QR_Ailin_${activePassData.guest.replace(/[^a-z0-9áéíóúñ]+/gi, '_')}.png`;
+                a.href = cnv.toDataURL('image/png');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                notify('¡Boleto con QR guardado! 🎫');
+            } catch (e) {
+                notify('Puedes tomar captura de pantalla a tu pase ✨');
+            }
+        }
+
+        // 6. Escáner de Cámara en Vivo para leer cualquier QR de la fiesta
+        let mediaStream = null;
+        let scanAnimId = null;
+
+        function parseScannedContent(rawText) {
+            try {
+                if (rawText.startsWith('http://') || rawText.startsWith('https://')) {
+                    const u = new URL(rawText);
+                    const inv = u.searchParams.get('invitado');
+                    const bol = u.searchParams.get('boletos') || u.searchParams.get('pases') || '1';
+                    const fol = u.searchParams.get('folio');
+                    if (inv) {
+                        showPassRevealCard(inv, bol, fol, true);
+                        notify('¡Código QR verificado con éxito! ✓');
+                        return true;
+                    }
+                }
+                // Soporte también para QR en formato texto
+                if (rawText.includes('XV AILIN')) {
+                    const gMatch = rawText.match(/Invitado:\s*(.+)/i);
+                    const bMatch = rawText.match(/(\d+)/);
+                    const fMatch = rawText.match(/Folio:\s*([A-Z0-9-]+)/i);
+                    const guest = gMatch ? gMatch[1].trim() : 'Invitado Verificado';
+                    const bol = bMatch ? bMatch[1] : '1';
+                    const fol = fMatch ? fMatch[1].trim() : null;
+                    showPassRevealCard(guest, bol, fol, true);
+                    notify('¡Código QR verificado con éxito! ✓');
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function startCameraScanner() {
+            const wrap = document.getElementById('scanner-video-wrap');
+            const video = document.getElementById('qr-video');
+            const btnStart = document.getElementById('btn-start-cam');
+            const btnStop = document.getElementById('btn-stop-cam');
+
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = mediaStream;
+                await video.play();
+
+                wrap.classList.remove('hidden');
+                btnStart.classList.add('hidden');
+                btnStop.classList.remove('hidden');
+                scanFrameLoop();
+            } catch (err) {
+                notify('Permite el acceso a la cámara o usa la app de cámara de tu celular');
+            }
+        }
+
+        function stopCameraScanner() {
+            if (scanAnimId) {
+                cancelAnimationFrame(scanAnimId);
+                scanAnimId = null;
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(t => t.stop());
+                mediaStream = null;
+            }
+            const wrap = document.getElementById('scanner-video-wrap');
+            const btnStart = document.getElementById('btn-start-cam');
+            const btnStop = document.getElementById('btn-stop-cam');
+            if (wrap) wrap.classList.add('hidden');
+            if (btnStart) btnStart.classList.remove('hidden');
+            if (btnStop) btnStop.classList.add('hidden');
+        }
+
+        function scanFrameLoop() {
+            const video = document.getElementById('qr-video');
+            const cnv = document.getElementById('qr-scan-canvas');
+            if (!mediaStream || !video) return;
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA && typeof jsQR !== 'undefined') {
+                cnv.width = video.videoWidth;
+                cnv.height = video.videoHeight;
+                const c = cnv.getContext('2d');
+                c.drawImage(video, 0, 0, cnv.width, cnv.height);
+                const img = c.getImageData(0, 0, cnv.width, cnv.height);
+                const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+                if (code && code.data) {
+                    if (parseScannedContent(code.data)) {
+                        return;
+                    }
+                }
+            }
+            scanAnimId = requestAnimationFrame(scanFrameLoop);
+        }
+
+        // 7. Inicialización inteligente según los parámetros de la URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const invitado = params.get('invitado');
+            const boletos = params.get('boletos') || params.get('pases') || '1';
+            const folio = params.get('folio');
+
+            if (invitado && invitado.trim() !== '') {
+                // Si se escaneó el QR o se abrió con invitado -> Revela el Pase Oficial con el diseño de la invitación
+                showPassRevealCard(invitado, boletos, folio, false);
+            } else {
+                // Si abren pase.html limpio -> Muestra el Creador de Pases + Escáner QR para los anfitriones
+                switchToHostStudio();
+            }
+        });
+
+        // 8. Fondo ligero de estrellas plateadas y rosas
+        const skyCanvas = document.getElementById('stars-bg-canvas');
+        const skyCtx = skyCanvas.getContext('2d');
+        let stars = [];
+
+        function resizeSky() {
+            skyCanvas.width = window.innerWidth;
+            skyCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSky, { passive: true });
+        resizeSky();
+
+        for (let i = 0; i < 36; i++) {
+            stars.push({
+                x: Math.random() * skyCanvas.width,
+                y: Math.random() * skyCanvas.height,
+                r: Math.random() * 1.8 + 0.6,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.03 + 0.015,
+                vy: -(Math.random() * 0.18 + 0.04)
+            });
+        }
+
+        function animateSky() {
+            skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                s.y += s.vy;
+                s.phase += s.speed;
+                if (s.y < -10) s.y = skyCanvas.height + 10;
+                skyCtx.globalAlpha = 0.35 + ((Math.sin(s.phase) + 1) * 0.32);
+                skyCtx.fillStyle = i % 2 === 0 ? '#ffffff' : '#fce2ef';
+                skyCtx.beginPath();
+                skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                skyCtx.fill();
+            }
+            skyCtx.globalAlpha = 1;
+            requestAnimationFrame(animateSky);
+        }
+        requestAnimationFrame(animateSky);
+    </script>
+</body>
+</html>
