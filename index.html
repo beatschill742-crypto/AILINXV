@@ -22,6 +22,9 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- Generador ligero de Códigos QR escaneables -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
     <!-- Configuración de Paleta Rosa Cuarzo, Perla y Plata Lunar (GPU Accelerated) -->
     <script>
         tailwind.config = {
@@ -417,19 +420,19 @@
                     </div>
 
                     <h2 class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold mb-1">
-                        Creador de Pases y Boletos — Ailin XV
+                        Creador de Pases con QR — Ailin XV
                     </h2>
                     <p class="text-xs sm:text-sm text-velvet-800/90 mb-6 leading-relaxed">
-                        Escribe el nombre del invitado o familia (opcional), elige cuántos boletos deseas asignarle y envíaselo directo por WhatsApp o copia su link.
+                        Escribe el nombre del invitado o familia, elige cuántos boletos deseas asignarle y se generará automáticamente su pase digital con código QR único.
                     </p>
 
                     <div class="space-y-5 text-left">
-                        <!-- Paso 1: Nombre -->
+                        <!-- Paso 1: Nombre obligatorio para el QR -->
                         <div>
                             <label for="gen-guest" class="block text-xs uppercase tracking-widest text-velvet-900 font-bold mb-1.5">
-                                1. Nombre del Invitado o Familia <span class="text-rosecloud-600 font-normal normal-case">(Opcional)</span>
+                                1. Nombre del Invitado o Familia
                             </label>
-                            <input type="text" id="gen-guest" placeholder="Ej. Familia Escobedo / Tía Laura (o déjalo vacío)"
+                            <input type="text" id="gen-guest" placeholder="Ej. Familia Escobedo / Tía Laura"
                                 oninput="updatePassPreview()"
                                 class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 text-sm sm:text-base focus:outline-none focus:border-velvet-800 transition-colors">
                         </div>
@@ -459,21 +462,21 @@
                                 </button>
                                 <input type="number" id="gen-tickets" min="1" max="99" value="2" oninput="updatePassPreview()"
                                     class="w-24 text-center px-3 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-serif font-bold text-2xl focus:outline-none focus:border-velvet-800">
-                                <button type="button" onclick="stepTickets(1)" aria-label="Sumar boleto"
-                                    class="w-12 h-12 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 font-bold text-xl flex items-center justify-center hover:bg-rosecloud-100 active:scale-95 transition-all">
-                                    +
-                                </button>
-                                <span class="text-xs text-velvet-700 font-medium">boletos</span>
+                        <!-- Vista previa en vivo de cómo le saldrá al invitado con su QR -->
+                        <div class="rounded-2xl bg-gradient-to-r from-velvet-950 via-velvet-900 to-velvet-950 text-white p-4 sm:p-5 border border-rosecloud-300/60 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="text-center sm:text-left">
+                                <p class="text-[10px] uppercase tracking-[0.26em] text-rosecloud-300 mb-0.5">Vista Previa del Pase + QR</p>
+                                <p id="preview-pass-guest" class="font-serif text-xl font-bold text-white">Escribe el nombre arriba</p>
+                                <p id="preview-pass-tickets" class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-rosecloud-200 text-velvet-950 text-xs font-bold tracking-wider uppercase">
+                                    ★ 2 Boletos Asignados
+                                </p>
+                                <p id="preview-pass-folio" class="text-[10px] font-mono tracking-widest text-rosecloud-200/80 mt-1.5">
+                                    FOLIO: AIL-0000
+                                </p>
                             </div>
-                        </div>
-
-                        <!-- Vista previa en vivo de cómo le saldrá al invitado -->
-                        <div class="rounded-2xl bg-gradient-to-r from-velvet-950 via-velvet-900 to-velvet-950 text-white p-4 border border-rosecloud-300/60 text-center shadow-md">
-                            <p class="text-[10px] uppercase tracking-[0.26em] text-rosecloud-300 mb-0.5">Vista Previa del Pase</p>
-                            <p id="preview-pass-guest" class="font-serif text-xl font-bold text-white">Invitado Especial</p>
-                            <p id="preview-pass-tickets" class="inline-block mt-1 px-3 py-0.5 rounded-full bg-rosecloud-200 text-velvet-950 text-xs font-bold tracking-wider uppercase">
-                                ★ 2 Boletos Asignados
-                            </p>
+                            <div class="bg-white p-2 rounded-xl border-2 border-rosecloud-300 shadow-inner shrink-0">
+                                <div id="preview-pass-qr" class="w-24 h-24 flex items-center justify-center"></div>
+                            </div>
                         </div>
 
                         <!-- Botones de Acción -->
@@ -909,69 +912,69 @@
             </div>
 
             <!-- FORMULARIO DE CONFIRMACIÓN -->
-            <div class="pearl-couture-card rounded-3xl p-7 sm:p-9 border-2 border-white max-w-lg mx-auto">
-                <p class="text-sm text-velvet-800 mb-6 leading-relaxed">
-                    Por favor, confírmanos tu asistencia para preparar cada detalle de esta velada.
+        <!-- 7. BOLETO DE ACCESO PERSONALIZADO CON CÓDIGO QR (SIN CONFIRMACIÓN) -->
+        <section class="reveal-item opacity-0 translate-y-8 transition-all duration-700 py-10 text-center">
+            <h2 class="font-script text-5xl sm:text-6xl text-white drop-shadow mb-1">Pase de Acceso</h2>
+            <p class="font-serif italic text-base sm:text-lg text-rosecloud-100 mb-7">
+                Presenta este pase digital con tu código QR al ingresar a la recepción
+            </p>
+
+            <!-- BOLETO VIP PERLADO CON MUESCAS Y CÓDIGO QR ESCANEABLE -->
+            <div class="relative max-w-md mx-auto pearl-couture-card rounded-3xl p-6 sm:p-8 border-2 border-white overflow-hidden">
+                <!-- Muescas laterales tipo boleto -->
+                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-velvet-800 border-r-2 border-white"></div>
+                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-velvet-800 border-l-2 border-white"></div>
+
+                <p class="font-serif text-xs tracking-[0.3em] uppercase text-rosecloud-600 font-bold mb-1">
+                    🌙 Boleto Oficial XV Ailin 🌙
                 </p>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-velvet-700 font-semibold mt-2">
+                    Pase Exclusivo a Nombre de
+                </p>
+                <h3 id="ticket-guest-name" class="font-serif text-2xl sm:text-3xl text-velvet-950 font-bold mt-0.5 mb-3">
+                    Invitado Especial
+                </h3>
 
-                <form id="rsvp-form" class="space-y-4 text-left">
+                <div class="border-t-2 border-dashed border-rosecloud-300 my-4"></div>
+
+                <div class="flex items-center justify-center gap-3 py-1">
+                    <span class="text-rosecloud-500 text-xl">★</span>
                     <div>
-                        <label for="rsvp-name" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
-                            Nombre o Familia
-                        </label>
-                        <input type="text" id="rsvp-name" name="Nombre" required placeholder="Ej. Familia Escobedo"
-                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 focus:outline-none focus:border-rosecloud-600 transition-colors">
+                        <span class="block text-[11px] uppercase tracking-[0.22em] text-velvet-700 font-semibold">Acceso Válido Por</span>
+                        <span id="ticket-count-label" class="font-serif text-2xl sm:text-3xl font-bold text-velvet-950">
+                            Pase Personal
+                        </span>
+                    </div>
+                    <span class="text-rosecloud-500 text-xl">★</span>
+                </div>
+
+                <!-- Contenedor del Código QR Personalizado -->
+                <div class="mt-5 mb-4 flex flex-col items-center">
+                    <div class="relative p-3.5 bg-white rounded-2xl border-2 border-rosecloud-300 shadow-[0_10px_28px_rgba(36,9,25,0.12)]">
+                        <!-- Esquinas decorativas del escáner -->
+                        <span class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-velvet-900 rounded-tl-md"></span>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-velvet-900 rounded-tr-md"></span>
+                        <span class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-velvet-900 rounded-bl-md"></span>
+                        <span class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-velvet-900 rounded-br-md"></span>
+
+                        <div id="ticket-qr-container" class="w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center"></div>
                     </div>
 
-                    <div>
-                        <label for="rsvp-attendance" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
-                            ¿Podrás acompañarnos?
-                        </label>
-                        <select id="rsvp-attendance" name="Asistencia" required
-                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 focus:outline-none focus:border-rosecloud-600 transition-colors">
-                            <option value="" disabled selected>Selecciona una opción</option>
-                            <option value="Sí asistiré">✨ Sí, asistiré con mucho gusto</option>
-                            <option value="No podré asistir">Lo siento, no podré asistir</option>
-                        </select>
-                    </div>
-
-                    <div id="tickets-confirm-group">
-                        <label for="rsvp-tickets" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
-                            Boletos a confirmar
-                        </label>
-                        <select id="rsvp-tickets" name="Boletos" required
-                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 focus:outline-none focus:border-rosecloud-600 transition-colors">
-                            <option value="1 boleto">1 boleto</option>
-                            <option value="2 boletos">2 boletos</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="rsvp-message" class="block text-xs uppercase tracking-widest text-velvet-800 font-bold mb-1.5">
-                            Dedicatoria para Ailin (Opcional)
-                        </label>
-                        <textarea id="rsvp-message" name="Mensaje" rows="3" placeholder="Déjale tus buenos deseos..."
-                            class="w-full px-4 py-3 rounded-xl bg-white border border-rosecloud-300 text-velvet-950 placeholder-velvet-700/40 focus:outline-none focus:border-rosecloud-600 transition-colors resize-none"></textarea>
-                    </div>
-
-                    <input type="hidden" id="rsvp-assigned-hidden" name="BoletosAsignados" value="Sin especificar">
-
-                    <button type="submit" id="rsvp-submit-btn"
-                        class="w-full py-4 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-serif font-bold text-sm tracking-[0.22em] uppercase shadow-xl transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 pearl-sheen">
-                        Enviar Confirmación
-                    </button>
-                </form>
-
-                <!-- Confirmación Exitosa -->
-                <div id="rsvp-success" class="hidden py-6 text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rosecloud-200 text-velvet-900 flex items-center justify-center text-3xl">
-                        🌙
-                    </div>
-                    <h4 class="font-script text-5xl text-velvet-950 mb-2">¡Gracias por confirmar!</h4>
-                    <p class="text-sm text-velvet-800 leading-relaxed">
-                        Tu lugar está listo para compartir juntos esta noche de ensueño.
+                    <p id="ticket-folio-code" class="mt-3 font-mono text-xs font-bold tracking-[0.24em] text-velvet-900 bg-rosecloud-200/80 px-3.5 py-1 rounded-full">
+                        FOLIO: AIL-1912
                     </p>
                 </div>
+
+                <p class="text-[11px] text-velvet-800 font-medium mt-2">
+                    Sábado 19 de Diciembre de 2026 • 7:30 P.M.<br>
+                    <strong class="text-velvet-950">Jardines Los Laureles</strong>
+                </p>
+
+                <!-- Botón para guardar el boleto con QR en el celular -->
+                <button type="button" onclick="downloadPassImage()"
+                    class="mt-5 w-full py-3.5 px-6 rounded-full bg-velvet-900 hover:bg-velvet-800 text-white font-serif font-bold text-xs tracking-[0.22em] uppercase shadow-lg flex items-center justify-center gap-2 transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 pearl-sheen">
+                    <span>🎫</span> Guardar Pase con QR
+                </button>
             </div>
         </section>
 
@@ -989,9 +992,6 @@
          LÓGICA INTERACTIVA Y MOTOR DE ENSUEÑO (JS)
          ========================================== -->
     <script>
-        // URL de Google Apps Script (Pega aquí el enlace /exec cuando conectes tu hoja de Excel)
-        const SCRIPT_URL = "";
-
         // --------------------------------------------------
         // 1. NOTIFICACIÓN TOAST Y COPIADO SEGURO (SIN USAR ALERT)
         // --------------------------------------------------
@@ -1030,161 +1030,240 @@
         }
 
         // --------------------------------------------------
-        // 2. APERTURA DEL TELÓN DE NUBES Y MÚSICA (ailin.mp3 DESDE SEG 1)
+        // 3. GENERACIÓN DE CÓDIGO QR ESCANEABLE Y DATOS DEL PASE
         // --------------------------------------------------
-        const audio = document.getElementById('bg-music');
-        const musicPausedIcon = document.getElementById('music-icon-paused');
-        const musicBars = document.getElementById('music-bars');
-        let audioStarted = false;
+        let currentPassState = {
+            guest: 'Invitado Especial',
+            ticketsText: 'Pase Personal',
+            folio: 'AIL-1912',
+            qrPayload: ''
+        };
 
-        function seekToSecondOne() {
-            if (!audio) return;
+        // Genera un número de folio único y consistente para cada invitado + boletos
+        function computePassFolio(guestName, ticketsCount) {
+            const seed = `${(guestName || 'Invitado').toLowerCase().trim()}|${ticketsCount || 1}`;
+            let hash = 2166136261;
+            for (let i = 0; i < seed.length; i++) {
+                hash ^= seed.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const code = Math.abs(hash % 9000) + 1000;
+            return `AIL-${code}`;
+        }
+
+        function buildQrTextPayload(guestName, ticketsText, folio) {
+            return [
+                'PASE OFICIAL - XV AILIN',
+                `Invitado: ${guestName}`,
+                `Acceso: ${ticketsText}`,
+                'Fecha: 19 Dic 2026 - 7:30 PM',
+                'Salon: Jardines Los Laureles',
+                `Folio: ${folio}`
+            ].join('\n');
+        }
+
+        function createQrMatrix(payloadText) {
+            if (typeof qrcode === 'undefined') return null;
             try {
-                if (audio.readyState >= 1) {
-                    audio.currentTime = 1;
-                } else {
-                    audio.addEventListener('loadedmetadata', () => {
-                        try { audio.currentTime = 1; } catch (err) {}
-                    }, { once: true });
-                }
-            } catch (e) {}
-        }
-
-        if (audio) {
-            audio.addEventListener('ended', () => {
-                try {
-                    audio.currentTime = 1;
-                    audio.play().catch(() => {});
-                } catch (e) {}
-            });
-        }
-
-        function updateMusicButtonUI(playing) {
-            if (!musicPausedIcon || !musicBars) return;
-            if (playing) {
-                musicPausedIcon.classList.add('hidden');
-                musicBars.classList.remove('hidden');
-                musicBars.classList.add('flex');
-            } else {
-                musicPausedIcon.classList.remove('hidden');
-                musicBars.classList.add('hidden');
-                musicBars.classList.remove('flex');
+                const qr = qrcode(0, 'M');
+                // Codifica acentos y eñes en UTF-8 puro para que cualquier cámara lo lea perfecto
+                const utf8Bytes = unescape(encodeURIComponent(payloadText));
+                qr.addData(utf8Bytes);
+                qr.make();
+                return qr;
+            } catch (e) {
+                return null;
             }
         }
 
-        function openDreamInvitation() {
-            const intro = document.getElementById('dream-intro');
-            const curtainTop = document.getElementById('cloud-curtain-top');
-            const curtainBottom = document.getElementById('cloud-curtain-bottom');
-            const centerUI = document.getElementById('locket-center-ui');
+        function renderQrSvgInto(containerEl, payloadText) {
+            if (!containerEl) return;
+            const qr = createQrMatrix(payloadText);
+            if (!qr) {
+                containerEl.innerHTML = `<span class="text-[11px] text-velvet-800 text-center px-2">QR listo al conectar internet</span>`;
+                return;
+            }
 
-            // Desbloquea el scroll de inmediato al primer toque
-            if (intro) {
-                intro.classList.add('pointer-events-none');
-            }
-            if (centerUI) {
-                centerUI.classList.add('scale-125', 'opacity-0');
-            }
-            if (curtainTop && curtainBottom) {
-                curtainTop.classList.add('-translate-y-full');
-                curtainBottom.classList.add('translate-y-full');
-            }
-            if (intro) {
-                setTimeout(() => {
-                    if (intro.classList.contains('pointer-events-none')) {
-                        intro.style.display = 'none';
+            const count = qr.getModuleCount();
+            const margin = 2;
+            const total = count + margin * 2;
+            let pathData = '';
+
+            for (let r = 0; r < count; r++) {
+                for (let c = 0; c < count; c++) {
+                    if (qr.isDark(r, c)) {
+                        pathData += `M${c + margin},${r + margin}h1v1h-1z`;
                     }
-                }, 1050);
+                }
             }
 
-            playDreamAudio();
-            if (typeof makeAWishShower === 'function') {
-                makeAWishShower();
-            }
+            containerEl.innerHTML = `
+                <svg viewBox="0 0 ${total} ${total}" class="w-full h-full block" shape-rendering="crispEdges">
+                    <rect width="${total}" height="${total}" fill="#ffffff"/>
+                    <path d="${pathData}" fill="#240919"/>
+                </svg>
+            `;
         }
 
-        function playDreamAudio() {
-            if (!audio || audioStarted) return;
-            try {
-                seekToSecondOne();
-                const playPromise = audio.play();
-                if (playPromise !== undefined) {
-                    playPromise.then(() => {
-                        if (audio.currentTime < 0.8) {
-                            try { audio.currentTime = 1; } catch (err) {}
-                        }
-                        audioStarted = true;
-                        updateMusicButtonUI(true);
-                    }).catch(() => {
-                        updateMusicButtonUI(false);
-                    });
-                }
-            } catch (e) {}
-        }
-
-        function toggleMusic() {
-            if (!audio) return;
-            try {
-                if (audio.paused) {
-                    if (!audioStarted) seekToSecondOne();
-                    audio.play().then(() => {
-                        if (!audioStarted && audio.currentTime < 0.8) {
-                            try { audio.currentTime = 1; } catch (err) {}
-                        }
-                        audioStarted = true;
-                        updateMusicButtonUI(true);
-                    }).catch(() => {
-                        showToast('Sube tu archivo ailin.mp3 a la misma carpeta');
-                    });
-                } else {
-                    audio.pause();
-                    updateMusicButtonUI(false);
-                }
-            } catch (e) {}
-        }
-
-        // --------------------------------------------------
-        // 3. APLICAR DATOS DE INVITADO Y BOLETOS A LA INVITACIÓN
-        // --------------------------------------------------
         function applyGuestPassToPage(guestName, rawTickets) {
             const cleanGuest = guestName ? guestName.trim() : '';
+            const displayGuest = cleanGuest || 'Invitado Especial';
+
             document.getElementById('envelope-guest-name').textContent = cleanGuest || 'Apreciable Invitado';
-            document.getElementById('ticket-guest-name').textContent = cleanGuest || 'Invitado Especial';
-            document.getElementById('rsvp-name').value = cleanGuest;
+            document.getElementById('ticket-guest-name').textContent = displayGuest;
 
             const pill = document.getElementById('envelope-tickets-pill');
             const pillText = document.getElementById('envelope-tickets-text');
             const ticketLabel = document.getElementById('ticket-count-label');
-            const selectTickets = document.getElementById('rsvp-tickets');
-            const hiddenAssigned = document.getElementById('rsvp-assigned-hidden');
+            const folioEl = document.getElementById('ticket-folio-code');
+            const qrContainer = document.getElementById('ticket-qr-container');
 
             const count = parseInt(rawTickets, 10);
-            if (!isNaN(count) && count > 0) {
-                const txt = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
-                pill.classList.remove('hidden');
-                pillText.textContent = txt;
-                ticketLabel.textContent = txt;
-                hiddenAssigned.value = String(count);
+            let ticketsText = 'Pase Personal';
 
-                selectTickets.innerHTML = '';
-                for (let i = count; i >= 1; i--) {
-                    const opt = document.createElement('option');
-                    opt.value = i === 1 ? '1 boleto' : `${i} boletos`;
-                    opt.textContent = i === count
-                        ? (i === 1 ? '1 boleto (Asignado)' : `${i} boletos (Todos los asignados)`)
-                        : (i === 1 ? 'Solo 1 boleto' : `${i} boletos`);
-                    selectTickets.appendChild(opt);
-                }
+            if (!isNaN(count) && count > 0) {
+                ticketsText = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
+                pill.classList.remove('hidden');
+                pillText.textContent = ticketsText;
+                ticketLabel.textContent = ticketsText;
             } else {
                 pill.classList.add('hidden');
-                ticketLabel.textContent = 'Pase Personal';
-                hiddenAssigned.value = 'Sin especificar';
-                selectTickets.innerHTML = `
-                    <option value="1 boleto">1 boleto</option>
-                    <option value="2 boletos" selected>2 boletos</option>
-                    <option value="3 boletos">3 boletos</option>
-                    <option value="4 boletos">4 boletos</option>
-                `;
+                ticketLabel.textContent = ticketsText;
+            }
+
+            const folio = computePassFolio(displayGuest, !isNaN(count) && count > 0 ? count : 1);
+            const qrPayload = buildQrTextPayload(displayGuest, ticketsText, folio);
+
+            currentPassState = {
+                guest: displayGuest,
+                ticketsText,
+                folio,
+                qrPayload
+            };
+
+            if (folioEl) folioEl.textContent = `FOLIO: ${folio}`;
+            renderQrSvgInto(qrContainer, qrPayload);
+        }
+
+        // Descarga el Boleto Oficial con Nombre, Boletos y Código QR como imagen PNG
+        function downloadPassImage() {
+            try {
+                const cnv = document.createElement('canvas');
+                cnv.width = 900;
+                cnv.height = 1280;
+                const c = cnv.getContext('2d');
+
+                // Fondo degradado ciruela nocturno
+                const bg = c.createLinearGradient(0, 0, 0, cnv.height);
+                bg.addColorStop(0, '#2d0b20');
+                bg.addColorStop(0.55, '#591a3f');
+                bg.addColorStop(1, '#96386e');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, cnv.width, cnv.height);
+
+                // Tarjeta perlada central
+                c.fillStyle = '#fff8fb';
+                c.strokeStyle = '#f49ac6';
+                c.lineWidth = 6;
+                const rx = 70, ry = 80, rw = 760, rh = 1120, rad = 42;
+                c.beginPath();
+                c.moveTo(rx + rad, ry);
+                c.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
+                c.arcTo(rx + rw, ry + rh, rx, ry + rh, rad);
+                c.arcTo(rx, ry + rh, rx, ry, rad);
+                c.arcTo(rx, ry, rx + rw, ry, rad);
+                c.closePath();
+                c.fill();
+                c.stroke();
+
+                // Encabezado del boleto
+                c.textAlign = 'center';
+                c.fillStyle = '#cf4286';
+                c.font = 'bold 24px Inter, sans-serif';
+                c.fillText('✦ BOLETO OFICIAL • MIS XV AÑOS ✦', 450, 165);
+
+                c.fillStyle = '#3b1029';
+                c.font = 'italic 110px "Cormorant Garamond", Georgia, serif';
+                c.fillText('Ailin', 450, 275);
+
+                // Línea punteada divisoria
+                c.save();
+                c.setLineDash([12, 10]);
+                c.strokeStyle = '#f49ac6';
+                c.lineWidth = 3;
+                c.beginPath();
+                c.moveTo(130, 325);
+                c.lineTo(770, 325);
+                c.stroke();
+                c.restore();
+
+                // Nombre del invitado
+                c.fillStyle = '#7a2658';
+                c.font = 'bold 20px Inter, sans-serif';
+                c.fillText('PASE PERSONALIZADO A NOMBRE DE:', 450, 380);
+
+                c.fillStyle = '#240919';
+                c.font = 'bold 44px "Cormorant Garamond", Georgia, serif';
+                const safeTitle = currentPassState.guest.length > 30
+                    ? currentPassState.guest.slice(0, 29) + '…'
+                    : currentPassState.guest;
+                c.fillText(safeTitle, 450, 440);
+
+                // Píldora de boletos
+                c.fillStyle = '#3b1029';
+                c.fillRect(240, 475, 420, 64);
+                c.fillStyle = '#fce2ef';
+                c.font = 'bold 26px Inter, sans-serif';
+                c.fillText(`★ ${currentPassState.ticketsText.toUpperCase()} ★`, 450, 516);
+
+                // Dibujo directo del QR en alta resolución
+                const qr = createQrMatrix(currentPassState.qrPayload);
+                if (qr) {
+                    const count = qr.getModuleCount();
+                    const qrBoxSize = 400;
+                    const cell = Math.floor((qrBoxSize - 40) / count);
+                    const realQrSize = cell * count;
+                    const startX = Math.floor((cnv.width - realQrSize) / 2);
+                    const startY = 585;
+
+                    c.fillStyle = '#ffffff';
+                    c.strokeStyle = '#f49ac6';
+                    c.lineWidth = 4;
+                    c.fillRect(startX - 24, startY - 24, realQrSize + 48, realQrSize + 48);
+                    c.strokeRect(startX - 24, startY - 24, realQrSize + 48, realQrSize + 48);
+
+                    c.fillStyle = '#240919';
+                    for (let r = 0; r < count; r++) {
+                        for (let col = 0; col < count; col++) {
+                            if (qr.isDark(r, col)) {
+                                c.fillRect(startX + col * cell, startY + r * cell, cell, cell);
+                            }
+                        }
+                    }
+                }
+
+                // Folio y pie de evento
+                c.fillStyle = '#cf4286';
+                c.font = 'bold 26px monospace';
+                c.fillText(`FOLIO: ${currentPassState.folio}`, 450, 1055);
+
+                c.fillStyle = '#3b1029';
+                c.font = 'bold 25px Inter, sans-serif';
+                c.fillText('Sábado 19 de Diciembre de 2026 • 7:30 P.M.', 450, 1110);
+                c.fillStyle = '#591a3f';
+                c.font = '24px Inter, sans-serif';
+                c.fillText('Jardines Los Laureles • Naucalpan de Juárez', 450, 1150);
+
+                const link = document.createElement('a');
+                const slug = currentPassState.guest.replace(/[^a-z0-9áéíóúñ]+/gi, '_');
+                link.download = `Pase_XV_Ailin_${slug}.png`;
+                link.href = cnv.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast('¡Pase con QR descargado! 🎫');
+            } catch (e) {
+                showToast('Toma captura de pantalla a tu boleto con QR ✨');
             }
         }
 
@@ -1210,16 +1289,6 @@
                 updatePassPreview();
                 renderPassesHistory();
             }
-
-            const attSelect = document.getElementById('rsvp-attendance');
-            const ticketsWrap = document.getElementById('tickets-confirm-group');
-            attSelect.addEventListener('change', () => {
-                if (attSelect.value === 'No podré asistir') {
-                    ticketsWrap.classList.add('hidden');
-                } else {
-                    ticketsWrap.classList.remove('hidden');
-                }
-            });
         });
 
         function getCleanTicketCount() {
@@ -1243,10 +1312,29 @@
             if (!guestInput) return;
             const guest = guestInput.value.trim();
             const count = getCleanTicketCount();
+            const displayGuest = guest || 'Nombre del Invitado';
+            const ticketsLabel = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
+            const folio = computePassFolio(displayGuest, count);
 
-            document.getElementById('preview-pass-guest').textContent = guest || 'Invitado Especial';
-            document.getElementById('preview-pass-tickets').textContent =
-                count === 1 ? '★ 1 Boleto Asignado' : `★ ${count} Boletos Asignados`;
+            document.getElementById('preview-pass-guest').textContent = displayGuest;
+            document.getElementById('preview-pass-tickets').textContent = `★ ${ticketsLabel}`;
+
+            const prevFolio = document.getElementById('preview-pass-folio');
+            if (prevFolio) prevFolio.textContent = `FOLIO: ${folio}`;
+
+            const prevQr = document.getElementById('preview-pass-qr');
+            renderQrSvgInto(prevQr, buildQrTextPayload(displayGuest, ticketsLabel, folio));
+        }
+
+        function requireGuestNameInput() {
+            const input = document.getElementById('gen-guest');
+            const guest = input ? input.value.trim() : '';
+            if (!guest) {
+                showToast('Escribe el nombre del invitado para su código QR ✨');
+                if (input) input.focus();
+                return null;
+            }
+            return guest;
         }
 
         function buildGuestUrl(guest, tickets) {
@@ -1298,7 +1386,8 @@
         }
 
         function previewCurrentPassLive() {
-            const guest = document.getElementById('gen-guest').value.trim();
+            const guest = requireGuestNameInput();
+            if (!guest) return;
             const tickets = getCleanTicketCount();
             launchLivePassSimulation(guest, tickets);
         }
@@ -1428,23 +1517,25 @@
         }
 
         function generateGuestLink() {
-            const guest = document.getElementById('gen-guest').value.trim();
+            const guest = requireGuestNameInput();
+            if (!guest) return;
             const tickets = getCleanTicketCount();
             const link = buildGuestUrl(guest, tickets);
 
             showGeneratedLinkBox(link);
             savePassToHistory(guest, tickets, link);
-            copyTextSafe(link, '¡Enlace personalizado copiado! ✨');
+            copyTextSafe(link, '¡Enlace con QR personalizado copiado! ✨');
         }
 
         function buildWhatsAppMessage(guest, tickets, link) {
             const greeting = guest ? `¡Hola *${guest}*!` : `¡Hola!`;
-            const ticketLabel = tickets === 1 ? `1 boleto reservado` : `${tickets} boletos reservados`;
-            return `🌙✨ ${greeting} Con mucha ilusión te compartimos la invitación digital a los XV Años de *Ailin* (${ticketLabel}):\n\n${link}`;
+            const ticketLabel = tickets === 1 ? `1 boleto con QR reservado` : `${tickets} boletos con QR reservados`;
+            return `🌙✨ ${greeting} Con mucha ilusión te compartimos tu invitación y pase digital con código QR a los XV Años de *Ailin* (${ticketLabel}):\n\n${link}`;
         }
 
         function sharePassWhatsApp() {
-            const guest = document.getElementById('gen-guest').value.trim();
+            const guest = requireGuestNameInput();
+            if (!guest) return;
             const tickets = getCleanTicketCount();
             const link = buildGuestUrl(guest, tickets);
 
@@ -1927,46 +2018,6 @@
         }, { threshold: 0.12 });
 
         document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
-
-        // --------------------------------------------------
-        // 9. ENVÍO DE CONFIRMACIÓN (PREPARADO PARA GOOGLE SHEETS)
-        // --------------------------------------------------
-        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('rsvp-submit-btn');
-            btn.textContent = 'Enviando...';
-            btn.disabled = true;
-
-            const fd = new FormData(this);
-            if (fd.get('Asistencia') === 'No podré asistir') {
-                fd.set('Boletos', '0 boletos');
-            }
-
-            const onComplete = () => {
-                document.getElementById('rsvp-form').classList.add('hidden');
-                document.getElementById('rsvp-success').classList.remove('hidden');
-                makeAWishShower();
-                showToast('¡Confirmación registrada! 🌙');
-            };
-
-            if (SCRIPT_URL && SCRIPT_URL.startsWith('http')) {
-                const params = new URLSearchParams();
-                for (const pair of fd.entries()) {
-                    params.append(pair[0], pair[1]);
-                }
-                fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    body: params,
-                    mode: 'no-cors'
-                }).then(onComplete).catch(() => {
-                    btn.textContent = 'Reintentar Confirmación';
-                    btn.disabled = false;
-                    showToast('Error de conexión, intenta de nuevo');
-                });
-            } else {
-                setTimeout(onComplete, 650);
-            }
-        });
     </script>
 </body>
 </html>
