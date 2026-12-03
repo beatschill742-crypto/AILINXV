@@ -1141,7 +1141,18 @@
             return `AIL-${code}`;
         }
 
-        function buildQrTextPayload(guestName, ticketsText, folio) {
+        function buildQrTextPayload(guestName, ticketsCount, ticketsText, folio) {
+            try {
+                const proto = window.location.protocol;
+                // En GitHub Pages (http/https), el QR abre directamente pase.html revelando el boleto con el diseño de ensueño
+                if (proto === 'http:' || proto === 'https:') {
+                    const revealUrl = new URL('pase.html', window.location.href);
+                    revealUrl.searchParams.set('invitado', guestName);
+                    revealUrl.searchParams.set('boletos', String(ticketsCount || 1));
+                    revealUrl.searchParams.set('folio', folio);
+                    return revealUrl.toString();
+                }
+            } catch (e) {}
             return [
                 'PASE OFICIAL - XV AILIN',
                 `Invitado: ${guestName}`,
@@ -1155,7 +1166,8 @@
         function createQrMatrix(payloadText) {
             if (typeof qrcode === 'undefined') return null;
             try {
-                const qr = qrcode(0, 'M');
+                const level = payloadText.length > 115 ? 'L' : 'M';
+                const qr = qrcode(0, level);
                 // Codifica acentos y eñes en UTF-8 puro para que cualquier cámara lo lea perfecto
                 const utf8Bytes = unescape(encodeURIComponent(payloadText));
                 qr.addData(utf8Bytes);
@@ -1223,8 +1235,9 @@
                 ticketLabel.textContent = ticketsText;
             }
 
-            const folio = computePassFolio(displayGuest, !isNaN(count) && count > 0 ? count : 1);
-            const qrPayload = buildQrTextPayload(displayGuest, ticketsText, folio);
+            const validTicketNumber = (!isNaN(count) && count > 0) ? count : 1;
+            const folio = computePassFolio(displayGuest, validTicketNumber);
+            const qrPayload = buildQrTextPayload(displayGuest, validTicketNumber, ticketsText, folio);
 
             currentPassState = {
                 guest: displayGuest,
@@ -1429,7 +1442,7 @@
             if (prevFolio) prevFolio.textContent = `FOLIO: ${folio}`;
 
             const prevQr = document.getElementById('preview-pass-qr');
-            renderQrSvgInto(prevQr, buildQrTextPayload(displayGuest, ticketsLabel, folio));
+            renderQrSvgInto(prevQr, buildQrTextPayload(displayGuest, count, ticketsLabel, folio));
         }
 
         function requireGuestNameInput() {
